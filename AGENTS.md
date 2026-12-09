@@ -1,0 +1,13 @@
+# Project instructions
+
+## Naming
+
+Write abbreviations entirely in uppercase or entirely in lowercase, never mixed case. For example, use `APIClient` or `apiClient`, not `ApiClient`.
+
+## Versioning
+
+Follow [Semantic Versioning 2.0.0](https://semver.org/): use major versions for incompatible public API changes, minor versions for backward-compatible functionality, and patch versions for backward-compatible fixes.
+
+Before v1.0.0, treat the project as unstable and expect breaking changes. Change interfaces and behavior directly. Do not add migration paths, backward-compatibility layers, deprecated aliases, fallback behavior, or legacy code to preserve earlier versions. Remove superseded code as part of the change and communicate breaking changes clearly.
+
+When changing the version, keep `package.json`, `package-lock.json`, and the MCP server's reported version in sync. Do not create a release or tag without user approval.

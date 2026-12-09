@@ -2,7 +2,22 @@
 
 An MCP server project for the 20i Reseller API.
 
-The project is at the planning stage; the server has not been implemented yet.
+The server scaffold is in place, but no API operations are exposed as MCP tools yet.
+
+## Setup
+
+Requires Node.js 20 or later.
+
+```bash
+npm install
+npm run build
+```
+
+Set `TWENTYI_API_KEY` to your general API key in the server process's environment, then start it with `npm start`. The client base64-encodes the key for the authorization header. The server uses stdio transport. `.env.example` lists the configuration variable; `.env` files are not loaded automatically.
+
+The optional `TWENTYI_OAUTH_KEY` and `TWENTYI_COMBINED_KEY` variables are also accepted for future use. Their operation-specific scopes have not yet been established, and the server does not use them to make requests.
+
+For development, use `npm run dev`. Run tests with `npm test` and check types with `npm run typecheck`. Tests mock the API and do not contact 20i.
 
 ## API coverage
 
