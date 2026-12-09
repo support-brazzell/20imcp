@@ -133,7 +133,7 @@ test("StackCP read-only tools use the documented routes and return JSON", async 
     await server.connect(serverTransport);
     await client.connect(clientTransport);
     const { tools } = await client.listTools();
-    assert.equal(tools.length, cases.length + 1);
+    assert.ok(tools.length >= cases.length + 1);
 
     for (const item of cases) {
       assert.equal(tools.find((tool) => tool.name === item.name)?.annotations?.readOnlyHint, true);
@@ -156,6 +156,144 @@ test("StackCP read-only tools use the documented routes and return JSON", async 
       assert.equal(result.isError, true);
       assert.equal(request, undefined);
     }
+  } finally {
+    await client.close();
+    await server.close();
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("hosting tools use the documented read-only routes", async () => {
+  const cases = [
+    { name: "list_packages", args: {}, path: "/package" },
+    { name: "get_package", args: { packageId: "123" }, path: "/package/123" },
+    { name: "get_package_website", args: { packageId: "123" }, path: "/package/123/web" },
+    { name: "get_package_website_summary", args: { packageId: "123" }, path: "/package/123/web/info" },
+    { name: "get_package_bandwidth_statistics", args: { packageId: "123" }, path: "/package/123/web/bandwidthStats" },
+    { name: "get_package_domain", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com" },
+    { name: "list_package_subdomains", args: { packageId: "123" }, path: "/package/123/web/subdomains" },
+    { name: "get_package_domain_contacts", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/contacts" },
+    { name: "get_package_document_roots", args: { packageId: "123" }, path: "/package/123/web/documentRoots" },
+    { name: "get_package_names", args: { packageId: "123" }, path: "/package/123/names" },
+    { name: "get_package_domain_premium_renewal_price", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/servicePrice" },
+    { name: "get_package_domain_registrar_transfer_status", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/pendingTransferStatus" },
+    { name: "get_package_domain_whois_disclosure", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/optOut" },
+    { name: "get_package_home_directory", args: { packageId: "123" }, path: "/package/123/web/homeDirectory" },
+    { name: "get_package_limits", args: { packageId: "123" }, path: "/package/123/limits" },
+    { name: "get_package_website_limits", args: { packageId: "123" }, path: "/package/123/web/limits" },
+    { name: "get_package_logs", args: { packageId: "123" }, path: "/package/123/web/logs" },
+    { name: "get_package_maintenance_mode", args: { packageId: "123" }, path: "/package/123/web/maintenanceMode" },
+    { name: "get_package_totals", args: {}, path: "/reseller/*/packageCount" },
+    { name: "get_package_type_limits", args: { packageId: "123" }, path: "/package/123/bundleType/limits" },
+    { name: "list_package_types", args: {}, path: "/reseller/*/packageTypes" },
+    { name: "get_package_pending_clone", args: { packageId: "123" }, path: "/package/123/web/pendingClone" },
+    { name: "get_package_pending_split", args: { packageId: "123" }, path: "/package/123/web/pendingSplit" },
+    { name: "get_package_cloud_server_profile_id", args: { packageId: "123" }, path: "/package/123/web/profileId" },
+    { name: "get_package_domain_upstream_expiry_date", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/upstreamExpiryDate" },
+    { name: "get_package_domain_session_limits", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/sessionlimits" },
+    { name: "get_package_session_limits", args: { packageId: "123" }, path: "/package/123/sessionlimits" },
+    { name: "get_package_scheduled_tasks", args: { packageId: "123" }, path: "/package/123/web/tasks" },
+    { name: "get_package_latest_sitemap_job", args: { packageId: "123" }, path: "/package/123/web/sitemap" },
+    { name: "get_package_domain_whois", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/whois" },
+    { name: "get_package_application_pool_configuration", args: { packageId: "123" }, path: "/package/123/web/windowsConfiguration" },
+    { name: "get_package_monthly_usage", args: { packageId: "123" }, path: "/package/123/web/usage" },
+    { name: "get_package_domain_lock_status", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/canTransfer" },
+    { name: "get_package_domain_transfer_info", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/transferInfo" },
+    { name: "get_package_domain_pending_transfer", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/pendingTransfer" },
+  ];
+  const originalFetch = globalThis.fetch;
+  let url = "";
+  globalThis.fetch = async (input, init) => {
+    url = String(input);
+    assert.equal(init?.method, undefined);
+    return Response.json({ result: "example" });
+  };
+
+  const server = createServer(new APIClient("test-key"));
+  const client = new Client({ name: "test-client", version: "1.0.0" });
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+
+  try {
+    await server.connect(serverTransport);
+    await client.connect(clientTransport);
+    const { tools } = await client.listTools();
+
+    for (const item of cases) {
+      assert.equal(tools.find((tool) => tool.name === item.name)?.annotations?.readOnlyHint, true);
+      url = "";
+      const result = await client.callTool({ name: item.name, arguments: item.args });
+      assert.notEqual(result.isError, true, item.name);
+      assert.deepEqual(result.content, [{ type: "text", text: '{"result":"example"}' }]);
+      assert.equal(url, `https://api.20i.com${item.path}`, item.name);
+
+      for (const key of Object.keys(item.args)) {
+        const encodedArgs = { ...item.args, [key]: "a b" };
+        url = "";
+        const encodedResult = await client.callTool({ name: item.name, arguments: encodedArgs });
+        assert.notEqual(encodedResult.isError, true, `${item.name}: encoded ${key}`);
+        const original = key === "packageId" ? "123" : "example.com";
+        assert.equal(url, `https://api.20i.com${item.path.replace(original, "a%20b")}`, item.name);
+
+        for (const invalid of [undefined, "", "../escape", "\\escape"]) {
+          const args: Record<string, unknown> = { ...item.args };
+          if (invalid === undefined) delete args[key];
+          else args[key] = invalid;
+          url = "";
+          const invalidResult = await client.callTool({ name: item.name, arguments: args });
+          assert.equal(invalidResult.isError, true, `${item.name}: ${key}=${invalid}`);
+          assert.equal(url, "", `${item.name}: invalid ${key} made a request`);
+        }
+      }
+    }
+
+    assert.ok(!tools.some((tool) => /clear_pending_install/i.test(tool.name)));
+  } finally {
+    await client.close();
+    await server.close();
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("read-only hosting POST tools use the documented routes and request bodies", async () => {
+  const cases = [
+    { name: "get_domain_maximum_renewal_period", args: { packageId: "123", domainId: "example.com", expiryDate: "2026-04-01" }, path: "/package/123/domain/example.com/renewalMultipleMaxHintFor", body: { expiryDate: "2026-04-01" } },
+    { name: "check_package_hostname", args: { packageId: "123", domain: "example.com" }, path: "/package/123/web/domainCheck", body: { domain: "example.com" } },
+    { name: "get_bulk_sitemap_jobs", args: {}, path: "/hosting/handleBulkSitemapGeneration", body: {} },
+    { name: "get_package_disk_usage_report", args: { packageId: "123", reportId: "42" }, path: "/package/123/web/diskUsage", body: { reportId: "42" } },
+    { name: "get_package_type_default_pages", args: { packageTypeId: "123" }, path: "/reseller/*/packageTypeBrand", body: { packageid: "123" } },
+  ];
+  const originalFetch = globalThis.fetch;
+  let request: { url: string; init?: RequestInit } | undefined;
+  globalThis.fetch = async (input, init) => {
+    request = { url: String(input), init };
+    return Response.json({ result: "example" });
+  };
+  const server = createServer(new APIClient("test-key"));
+  const client = new Client({ name: "test-client", version: "1.0.0" });
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+
+  try {
+    await server.connect(serverTransport);
+    await client.connect(clientTransport);
+    const { tools } = await client.listTools();
+    for (const item of cases) {
+      request = undefined;
+      assert.equal(tools.find((tool) => tool.name === item.name)?.annotations?.readOnlyHint, true);
+      const result = await client.callTool({ name: item.name, arguments: item.args });
+      assert.notEqual(result.isError, true, item.name);
+      assert.equal(request?.url, `https://api.20i.com${item.path}`, item.name);
+      assert.equal(request?.init?.method, "POST");
+      assert.equal(request?.init?.body, JSON.stringify(item.body));
+      assert.deepEqual(request?.init?.headers, {
+        "Content-Type": "application/json",
+        Authorization: "Bearer dGVzdC1rZXk=",
+      });
+    }
+
+    request = undefined;
+    const invalid = await client.callTool({ name: "get_domain_maximum_renewal_period", arguments: { packageId: "../bad", domainId: "example.com", expiryDate: "2026-04-01" } });
+    assert.equal(invalid.isError, true);
+    assert.equal(request, undefined);
   } finally {
     await client.close();
     await server.close();

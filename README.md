@@ -2,7 +2,7 @@
 
 An MCP server project for the 20i Reseller API.
 
-The server exposes read-only StackCP user and ticket tools. See the coverage checklist for individual operations.
+The server exposes read-only hosting package, StackCP user, and ticket tools. See the coverage checklist for individual operations.
 
 ## Setup
 
@@ -24,3 +24,5 @@ For development, use `npm run dev`. Run tests with `npm test` and check types wi
 ## API coverage
 
 See [docs/coverage.md](docs/coverage.md) for the checklist of operations listed in the 20i API documentation. The checklist has not yet been verified against every documented route.
+
+Some registered hosting tools await independent documentation verification and remain unchecked in the coverage checklist. Response bodies are returned as JSON without operation-specific schema validation.

@@ -4,6 +4,10 @@
 
 Write abbreviations entirely in uppercase or entirely in lowercase, never mixed case. For example, use `APIClient` or `apiClient`, not `ApiClient`.
 
+## Tools
+
+Group two or more tools for the same logical area in a subfolder.
+
 ## Versioning
 
 Follow [Semantic Versioning 2.0.0](https://semver.org/): use major versions for incompatible public API changes, minor versions for backward-compatible functionality, and patch versions for backward-compatible fixes.

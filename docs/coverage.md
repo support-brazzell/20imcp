@@ -2,7 +2,7 @@
 
 Source: [20i Reseller API documentation](https://my.20i.com/reseller/apiDoc) (sign-in required), reviewed December 9, 2026.
 
-Each checkbox represents an operation in the 20i documentation. Check an item when the MCP server implements and verifies it. Unchecked items are not yet covered; their presence does not imply approval to expose or execute write operations.
+Each checkbox represents an operation in the 20i documentation. Check an item when the MCP server implements and verifies it. Unchecked items may be unimplemented or awaiting verification; their presence does not imply approval to expose or execute write operations.
 
 ## Account & Settings
 
@@ -32,77 +32,77 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 
 - [ ] Activate/Deactivate Domain
 - [ ] Activate/Deactivate Package
-- [ ] Retrieve Bandwidth Statistics
+- [x] Retrieve Bandwidth Statistics
 - [ ] Clear Pending Install
-- [ ] Retrieve Contacts for a Domain Name
+- [x] Retrieve Contacts for a Domain Name
 - [ ] Set Domain Contacts
 - [ ] Request a Disk Usage Report
-- [ ] Retrieve Document Roots
-- [ ] Retrieve Domain Information
-- [ ] Retrieve the Maximum Renewal Period for a Domain
-- [ ] Retrieve Names for a Package
+- [x] Retrieve Document Roots
+- [x] Retrieve Domain Information
+- [x] Retrieve the Maximum Renewal Period for a Domain
+- [x] Retrieve Names for a Package
 - [ ] Add or Remove Names from a Package
-- [ ] Check if a Hostname Is a Domain or Subdomain
+- [x] Check if a Hostname Is a Domain or Subdomain
 - [ ] Add Names to a Package
 - [ ] Add a Subdomain
-- [ ] List Subdomains
+- [x] List Subdomains
 - [ ] Update Document Roots
-- [ ] Retrieve the Premium Renewal Price for a Domain
-- [ ] Retrieve Domain Privacy Settings
+- [x] Retrieve the Premium Renewal Price for a Domain
+- [ ] Retrieve Domain Privacy Settings — documented endpoint returned HTTP 404: `No route handler for /privacy on Domain` during live testing.
 - [ ] Update Domain Privacy Settings
 - [ ] Enable or Disable Domain Privacy
-- [ ] Retrieve Registrar Transfer Status
-- [ ] Retrieve WHOIS Disclosure Information for a Domain
+- [x] Retrieve Registrar Transfer Status
+- [x] Retrieve WHOIS Disclosure Information for a Domain
 - [ ] Update WHOIS Disclosure Settings for a Domain
-- [ ] Retrieve the Home Directory
-- [ ] Retrieve Limits for a Domain
-- [ ] Retrieve Limits for a Package
-- [ ] Retrieve Effective Website Limits
-- [ ] List Packages
-- [ ] Retrieve Logs for a Package
-- [ ] Retrieve Maintenance Mode Settings
+- [x] Retrieve the Home Directory
+- [ ] Retrieve Limits for a Domain — documented endpoint returned HTTP 404: `No route handler for /limits on Domain` during live testing.
+- [x] Retrieve Limits for a Package
+- [x] Retrieve Effective Website Limits
+- [x] List Packages
+- [x] Retrieve Logs for a Package
+- [x] Retrieve Maintenance Mode Settings
 - [ ] Set Maintenance Mode Settings
-- [ ] Retrieve Information About a Package
-- [ ] Retrieve Website Information for a Package
-- [ ] Retrieve Website Summary for a Package
+- [x] Retrieve Information About a Package
+- [x] Retrieve Website Information for a Package
+- [x] Retrieve Website Summary for a Package
 - [ ] Add a Hosting Package
 - [ ] Add a Hosting Package Allowance
 - [ ] Update Hosting Package Allowances
-- [ ] Retrieve or Update Default Pages for a Package Type
-- [ ] Retrieve Package Totals by Platform
+- [ ] Retrieve or Update Default Pages for a Package Type (retrieve implemented; update not implemented)
+- [x] Retrieve Package Totals by Platform
 - [ ] Delete Multiple Packages
 - [ ] Delete Packages
-- [ ] Retrieve Package Type Limits
-- [ ] List Package Types
+- [x] Retrieve Package Type Limits
+- [x] List Package Types
 - [ ] Create a Package Type
 - [ ] Update or Delete Package Types
 - [ ] Update/Delete a Package
-- [ ] Check for a Pending Clone
-- [ ] Check for a Pending Package Split
-- [ ] Retrieve Cloud Server Profile ID
-- [ ] Retrieve Upstream Domain Expiry Date
-- [ ] Retrieve Session Limits for a Domain
-- [ ] Retrieve Session Limits for a Package
-- [ ] Retrieve Scheduled Tasks
+- [x] Check for a Pending Clone
+- [x] Check for a Pending Package Split
+- [x] Retrieve Cloud Server Profile ID
+- [x] Retrieve Upstream Domain Expiry Date
+- [x] Retrieve Session Limits for a Domain
+- [x] Retrieve Session Limits for a Package
+- [x] Retrieve Scheduled Tasks
 - [ ] Create/Update/Delete a Scheduled Task
-- [ ] Retrieve Sitemap Jobs for Multiple Packages
-- [ ] Retrieve the Latest Sitemap Job
+- [x] Retrieve Sitemap Jobs for Multiple Packages
+- [x] Retrieve the Latest Sitemap Job
 - [ ] Initiate a Sitemap Job
 - [ ] Split Domains Out into Their Own Packages
 - [ ] Cancel a Domain Transfer
 - [ ] Change the IPS Tag for a .uk Domain
-- [ ] Retrieve EPP Code
-- [ ] Retrieve Transfer Information
+- [ ] Retrieve EPP Code (may rotate the code at the registry; not read-only)
+- [x] Retrieve Transfer Information
 - [ ] Amend Domain Lock Status
-- [ ] Retrieve Domain Lock Status
+- [x] Retrieve Domain Lock Status
 - [ ] Modify an Incoming Transfer
 - [ ] Resend Registrant Verification Email
-- [ ] Retrieve Pending Transfer Status
-- [ ] Retrieve a Disk Usage Report
-- [ ] Retrieve Monthly Bandwidth and Disk Usage
-- [ ] Retrieve WHOIS Information
+- [x] Retrieve Pending Transfer Status
+- [x] Retrieve a Disk Usage Report
+- [x] Retrieve Monthly Bandwidth and Disk Usage
+- [x] Retrieve WHOIS Information
 - [ ] Recycle Application Pool
-- [ ] Retrieve Application Pool Configuration
+- [x] Retrieve Application Pool Configuration
 - [ ] Update Application Pool Configuration
 
 ## StackCP Users

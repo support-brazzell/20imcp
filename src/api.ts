@@ -8,9 +8,33 @@ export class APIClient {
   }
 
   async checkStackCPUserExists(email: string): Promise<unknown> {
-    return this.request("/reseller/*/explicitStackUserCheck", {
+    return this.post("/reseller/*/explicitStackUserCheck", { email });
+  }
+
+  async getMaximumDomainRenewalPeriod(packageID: string, domainID: string, expiryDate: string): Promise<unknown> {
+    return this.post(`/package/${packageID}/domain/${domainID}/renewalMultipleMaxHintFor`, { expiryDate });
+  }
+
+  async checkPackageHostname(packageID: string, domain: string): Promise<unknown> {
+    return this.post(`/package/${packageID}/web/domainCheck`, { domain });
+  }
+
+  async getBulkSitemapJobs(): Promise<unknown> {
+    return this.post("/hosting/handleBulkSitemapGeneration", {});
+  }
+
+  async getDiskUsageReport(packageID: string, reportId: string): Promise<unknown> {
+    return this.post(`/package/${packageID}/web/diskUsage`, { reportId });
+  }
+
+  async getPackageTypeDefaultPages(packageTypeID: string): Promise<unknown> {
+    return this.post("/reseller/*/packageTypeBrand", { packageid: packageTypeID });
+  }
+
+  private async post(path: string, body: object): Promise<unknown> {
+    return this.request(path, {
       method: "POST",
-      body: JSON.stringify({ email }),
+      body: JSON.stringify(body),
       headers: { "Content-Type": "application/json" },
     });
   }
