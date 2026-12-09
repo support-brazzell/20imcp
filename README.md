@@ -2,7 +2,7 @@
 
 An MCP server project for the 20i Reseller API.
 
-The server currently exposes one tool: `get_stackcp_password_reset_email_template`, which retrieves the configured or default StackCP password reset email template for the authenticated reseller.
+The server exposes read-only StackCP user and ticket tools. See the coverage checklist for individual operations.
 
 ## Setup
 

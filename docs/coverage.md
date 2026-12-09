@@ -109,21 +109,21 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 
 - [x] Retrieve the Password Reset Email Template
 - [ ] Set the Password Reset Email Template
-- [ ] List StackCP Users for a Domain
-- [ ] List StackCP Users for a Package
+- [x] List StackCP Users for a Domain
+- [x] List StackCP Users for a Package
 - [ ] Send a Password Reset Email
-- [ ] Retrieve a StackCP User
-- [ ] Retrieve FTP Locks for a StackCP User
-- [ ] Retrieve Grants for a StackCP User
+- [x] Retrieve a StackCP User
+- [x] Retrieve FTP Locks for a StackCP User
+- [x] Retrieve Grants for a StackCP User
 - [ ] Retrieve a StackCP User Package Allowance
 - [ ] Add a Package to a StackCP User Package Allowance
 - [ ] Set the Packages on a StackCP User Package Allowance
-- [ ] List StackCP Tickets
-- [ ] Retrieve StackCP Ticket Configuration
-- [ ] Retrieve a StackCP Ticket
+- [x] List StackCP Tickets
+- [x] Retrieve StackCP Ticket Configuration
+- [x] Retrieve a StackCP Ticket
 - [ ] Reply to a StackCP Ticket
-- [ ] Check if a StackCP User Exists
-- [ ] Retrieve StackCP User Configuration
+- [x] Check if a StackCP User Exists
+- [x] Retrieve StackCP User Configuration
 - [ ] Create or Update StackCP Users
 - [ ] Send a Welcome Email
 
