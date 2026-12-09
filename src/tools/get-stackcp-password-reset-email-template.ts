@@ -1,6 +1,8 @@
 import { Tool } from "../tool.js";
 
 export class GetStackCPPasswordResetEmailTemplate extends Tool {
+  static readonly readOnly = true;
+
   protected readonly name = "get_stackcp_password_reset_email_template";
 
   protected readonly config = {

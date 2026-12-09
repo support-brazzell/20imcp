@@ -4,6 +4,8 @@ import type { ToolAnnotations } from "@modelcontextprotocol/sdk/types.js";
 import type { APIClient } from "./api.js";
 
 export abstract class Tool {
+  static readonly readOnly: boolean = false;
+
   constructor(protected readonly api: APIClient) {}
 
   protected abstract readonly name: string;

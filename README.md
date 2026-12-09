@@ -17,6 +17,8 @@ Set `TWENTYI_API_KEY` to your general API key in the server process's environmen
 
 The optional `TWENTYI_OAUTH_KEY` and `TWENTYI_COMBINED_KEY` variables are also accepted for future use. Their operation-specific scopes have not yet been established, and the server does not use them to make requests.
 
+The server defaults to read-only mode, which excludes write tools from registration. Set `TWENTYI_READ_ONLY=false` to enable write tools; `true` explicitly enables read-only mode. Tools are treated as writes unless they explicitly declare themselves read-only. No write tools are currently implemented.
+
 For development, use `npm run dev`. Run tests with `npm test` and check types with `npm run typecheck`. Tests mock the API and do not contact 20i.
 
 ## API coverage

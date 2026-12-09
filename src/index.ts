@@ -4,9 +4,9 @@ import { getConfig } from "./config.js";
 import { createServer } from "./server.js";
 
 async function main() {
-  const { apiKey } = getConfig();
+  const { apiKey, readOnly } = getConfig();
 
-  const server = createServer(new APIClient(apiKey));
+  const server = createServer(new APIClient(apiKey), readOnly);
   await server.connect(new StdioServerTransport());
 }
 

@@ -3,7 +3,55 @@ import { test } from "node:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { APIClient } from "../src/api.js";
-import { createServer } from "../src/server.js";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { createServer, registerTools } from "../src/server.js";
+import { Tool } from "../src/tool.js";
+
+class TestWriteTool extends Tool {
+  protected readonly name = "test_write";
+  protected readonly config = {};
+
+  protected async execute() {
+    return { content: [{ type: "text" as const, text: "write" }] };
+  }
+}
+
+class TestReadTool extends Tool {
+  static readonly readOnly = true;
+  protected readonly name = "test_read";
+  protected readonly config = {};
+
+  protected async execute() {
+    return { content: [{ type: "text" as const, text: "read" }] };
+  }
+}
+
+for (const readOnly of [true, false]) {
+  test(`registers tools with read-only mode ${readOnly}`, async () => {
+    const server = new McpServer({ name: "test-server", version: "1.0.0" });
+    registerTools(server, new APIClient("test-key"), readOnly, [TestWriteTool, TestReadTool]);
+    const client = new Client({ name: "test-client", version: "1.0.0" });
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+
+    try {
+      await server.connect(serverTransport);
+      await client.connect(clientTransport);
+      const { tools } = await client.listTools();
+      assert.deepEqual(tools.map((tool) => tool.name), readOnly ? ["test_read"] : ["test_write", "test_read"]);
+
+      if (readOnly) {
+        const result = await client.callTool({ name: "test_write", arguments: {} });
+        assert.equal(result.isError, true);
+      } else {
+        const result = await client.callTool({ name: "test_write", arguments: {} });
+        assert.deepEqual(result.content, [{ type: "text", text: "write" }]);
+      }
+    } finally {
+      await client.close();
+      await server.close();
+    }
+  });
+}
 
 test("exposes the StackCP password reset template over MCP", async () => {
   const originalFetch = globalThis.fetch;
