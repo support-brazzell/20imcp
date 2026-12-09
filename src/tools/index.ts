@@ -49,3 +49,9 @@ export { GetPackageDomainLockStatus } from "./hosting/domains/get-package-domain
 export { GetPackageDomainTransferInfo } from "./hosting/domains/get-package-domain-transfer-info.js";
 export { GetPackageDomainPendingTransfer } from "./hosting/domains/get-package-domain-pending-transfer.js";
 export { GetPackageTypeDefaultPages } from "./hosting/types/get-package-type-default-pages.js";
+export { ListDomains } from "./domains/list-domains.js";
+export { ListDomainRegistrationPeriods } from "./domains/list-domain-registration-periods.js";
+export { ListPremiumTLDTypes } from "./domains/list-premium-tld-types.js";
+export { SearchDomains } from "./domains/search-domains.js";
+export { ListDomainVerificationStatus } from "./domains/list-domain-verification-status.js";
+export { GetNominetBrand } from "./domains/get-nominet-brand.js";

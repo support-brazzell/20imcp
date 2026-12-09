@@ -300,3 +300,52 @@ test("read-only hosting POST tools use the documented routes and request bodies"
     globalThis.fetch = originalFetch;
   }
 });
+
+test("domain tools use documented routes and parse newline-delimited search results", async () => {
+  const cases = [
+    { name: "list_domains", args: {}, path: "/domain", result: [{ id: "123", name: "example.org" }] },
+    { name: "list_domain_registration_periods", args: {}, path: "/domain-period", result: { ".org": [1, 2] } },
+    { name: "list_premium_tld_types", args: {}, path: "/domainPremiumType", result: { ".org": "premium" } },
+    { name: "list_domain_verification_status", args: {}, path: "/domainVerification", result: [{ id: "123", registrantIsVerified: true }] },
+    { name: "get_nominet_brand", args: {}, path: "/reseller/*/nominetBrand", result: { nominetReseller: null } },
+    { name: "search_domains", args: { search: "example.org,example.net" }, path: "/domain-search/example.org%2Cexample.net", result: [{ header: { names: ["example.org"] } }, { name: "example.org", can: "register" }] },
+  ];
+  const originalFetch = globalThis.fetch;
+  let requestURL = "";
+  globalThis.fetch = async (input, init) => {
+    requestURL = String(input);
+    assert.equal(init?.method, undefined);
+    const item = cases.find((entry) => `https://api.20i.com${entry.path}` === requestURL);
+    assert.ok(item);
+    if (item.name === "search_domains") {
+      return new Response('{"header":{"names":["example.org"]}}\r\n\n{"name":"example.org","can":"register"}\n');
+    }
+    return Response.json(item.result);
+  };
+  const server = createServer(new APIClient("test-key"));
+  const client = new Client({ name: "test-client", version: "1.0.0" });
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+
+  try {
+    await server.connect(serverTransport);
+    await client.connect(clientTransport);
+    const { tools } = await client.listTools();
+    for (const item of cases) {
+      requestURL = "";
+      assert.equal(tools.find((tool) => tool.name === item.name)?.annotations?.readOnlyHint, true);
+      const result = await client.callTool({ name: item.name, arguments: item.args });
+      assert.notEqual(result.isError, true, item.name);
+      assert.equal(requestURL, `https://api.20i.com${item.path}`);
+      assert.deepEqual(result.content, [{ type: "text", text: JSON.stringify(item.result) }]);
+    }
+
+    requestURL = "";
+    const invalid = await client.callTool({ name: "search_domains", arguments: { search: "../escape" } });
+    assert.equal(invalid.isError, true);
+    assert.equal(requestURL, "");
+  } finally {
+    await client.close();
+    await server.close();
+    globalThis.fetch = originalFetch;
+  }
+});

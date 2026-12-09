@@ -130,12 +130,12 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 ## Domain Names
 
 - [ ] Transfer a Domain Name
-- [ ] List Domain Registration Periods
-- [ ] List Premium TLD Types
-- [ ] Search for Domain Names
-- [ ] Retrieve Domain Verification Status
-- [ ] List Domain Names
-- [ ] Retrieve Your Nominet Brand
+- [x] List Domain Registration Periods
+- [x] List Premium TLD Types
+- [x] Search for Domain Names
+- [x] Retrieve Domain Verification Status
+- [x] List Domain Names
+- [x] Retrieve Your Nominet Brand
 - [ ] Set Your Nominet Brand
 
 ## DNS & Nameservers

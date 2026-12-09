@@ -7,6 +7,10 @@ export class APIClient {
     return this.request(path);
   }
 
+  async searchDomains(search: string): Promise<unknown> {
+    return this.request(`/domain-search/${search}`, {}, true);
+  }
+
   async checkStackCPUserExists(email: string): Promise<unknown> {
     return this.post("/reseller/*/explicitStackUserCheck", { email });
   }
@@ -39,7 +43,7 @@ export class APIClient {
     });
   }
 
-  private async request(path: string, options: RequestInit = {}): Promise<unknown> {
+  private async request(path: string, options: RequestInit = {}, newlineDelimited = false): Promise<unknown> {
     if (!path.startsWith("/") || path.startsWith("//")) {
       throw new Error("API path must start with a single slash");
     }
@@ -61,6 +65,11 @@ export class APIClient {
 
     if (!response.ok) {
       throw new Error(`20i API request failed with HTTP ${response.status}`);
+    }
+
+    if (newlineDelimited) {
+      const text = await response.text();
+      return text.split(/\r?\n/).filter((line) => line.trim()).map((line) => JSON.parse(line));
     }
 
     return response.json();
