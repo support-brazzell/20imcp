@@ -107,7 +107,7 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 
 ## StackCP Users
 
-- [ ] Retrieve the Password Reset Email Template
+- [x] Retrieve the Password Reset Email Template
 - [ ] Set the Password Reset Email Template
 - [ ] List StackCP Users for a Domain
 - [ ] List StackCP Users for a Package

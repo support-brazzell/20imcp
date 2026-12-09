@@ -1,11 +1,12 @@
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { APIClient } from "./api.js";
 import { getConfig } from "./config.js";
 import { createServer } from "./server.js";
 
 async function main() {
-  getConfig();
+  const { apiKey } = getConfig();
 
-  const server = createServer();
+  const server = createServer(new APIClient(apiKey));
   await server.connect(new StdioServerTransport());
 }
 
