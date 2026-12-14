@@ -6,11 +6,11 @@ export class GetForceHTTPSStatus extends Tool {
   protected readonly name = "get_force_https_status";
   protected readonly config = {
     description: "Retrieve whether a package redirects HTTP traffic to HTTPS.",
-    inputSchema: { packageId: idSchema.describe("Package ID or a domain on the package") },
+    inputSchema: { packageID: idSchema.describe("Package ID or a domain on the package") },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
   };
 
   protected async execute(args: Record<string, unknown>) {
-    return jsonResult(await this.api.get(`/package/${pathID(args.packageId)}/web/forceSSL`));
+    return jsonResult(await this.api.get(`/package/${pathID(args.packageID)}/web/forceSSL`));
   }
 }

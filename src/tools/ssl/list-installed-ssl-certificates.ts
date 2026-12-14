@@ -6,11 +6,11 @@ export class ListInstalledSSLCertificates extends Tool {
   protected readonly name = "list_installed_ssl_certificates";
   protected readonly config = {
     description: "List SSL certificates installed across a package's server aliases. May be slow for packages with many names.",
-    inputSchema: { packageId: idSchema.describe("Package ID or a domain on the package") },
+    inputSchema: { packageID: idSchema.describe("Package ID or a domain on the package") },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
   };
 
   protected async execute(args: Record<string, unknown>) {
-    return jsonResult(await this.api.get(`/package/${pathID(args.packageId)}/web/certificates`));
+    return jsonResult(await this.api.get(`/package/${pathID(args.packageID)}/web/certificates`));
   }
 }

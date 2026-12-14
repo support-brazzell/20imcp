@@ -7,11 +7,11 @@ export class GetPackageTypeDefaultPages extends Tool {
   protected readonly name = "get_package_type_default_pages";
   protected readonly config = {
     description: "Retrieve custom and platform default pages for a package type without modifying them.",
-    inputSchema: { packageTypeId: z.string().min(1).describe("Package type ID") },
+    inputSchema: { packageTypeID: z.string().min(1).describe("Package type ID") },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
   };
 
   protected async execute(args: Record<string, unknown>) {
-    return jsonResult(await this.api.getPackageTypeDefaultPages(z.string().min(1).parse(args.packageTypeId)));
+    return jsonResult(await this.api.getPackageTypeDefaultPages(z.string().min(1).parse(args.packageTypeID)));
   }
 }

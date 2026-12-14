@@ -6,11 +6,11 @@ export class GetPackageLimits extends Tool {
   protected readonly name = "get_package_limits";
   protected readonly config = {
     description: "Retrieve effective limits for the authenticated user on a hosting package.",
-    inputSchema: { packageId: idSchema.describe("Package ID or a domain on the package") },
+    inputSchema: { packageID: idSchema.describe("Package ID or a domain on the package") },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
   };
 
   protected async execute(args: Record<string, unknown>) {
-    return jsonResult(await this.api.get(`/package/${pathID(args.packageId)}/limits`));
+    return jsonResult(await this.api.get(`/package/${pathID(args.packageID)}/limits`));
   }
 }

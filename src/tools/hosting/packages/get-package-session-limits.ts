@@ -6,11 +6,11 @@ export class GetPackageSessionLimits extends Tool {
   protected readonly name = "get_package_session_limits";
   protected readonly config = {
     description: "Retrieve effective session limits for a hosting package.",
-    inputSchema: { packageId: idSchema.describe("Package ID or a domain on the package") },
+    inputSchema: { packageID: idSchema.describe("Package ID or a domain on the package") },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
   };
 
   protected async execute(args: Record<string, unknown>) {
-    return jsonResult(await this.api.get(`/package/${pathID(args.packageId)}/sessionlimits`));
+    return jsonResult(await this.api.get(`/package/${pathID(args.packageID)}/sessionlimits`));
   }
 }

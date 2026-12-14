@@ -6,11 +6,11 @@ export class GetPendingOneClickInstall extends Tool {
   protected readonly name = "get_pending_one_click_install";
   protected readonly config = {
     description: "Retrieve a pending one-click install awaiting user input, if any.",
-    inputSchema: { packageId: idSchema.describe("Package ID or a domain on the package") },
+    inputSchema: { packageID: idSchema.describe("Package ID or a domain on the package") },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
   };
 
   protected async execute(args: Record<string, unknown>) {
-    return jsonResult(await this.api.get(`/package/${pathID(args.packageId)}/web/pendingInstall`));
+    return jsonResult(await this.api.get(`/package/${pathID(args.packageID)}/web/pendingInstall`));
   }
 }

@@ -6,11 +6,11 @@ export class GetPackageTypeLimits extends Tool {
   protected readonly name = "get_package_type_limits";
   protected readonly config = {
     description: "Retrieve the custom limits configured for a hosting package's bundle type.",
-    inputSchema: { packageId: idSchema.describe("Package ID or a domain on the package") },
+    inputSchema: { packageID: idSchema.describe("Package ID or a domain on the package") },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
   };
 
   protected async execute(args: Record<string, unknown>) {
-    return jsonResult(await this.api.get(`/package/${pathID(args.packageId)}/bundleType/limits`));
+    return jsonResult(await this.api.get(`/package/${pathID(args.packageID)}/bundleType/limits`));
   }
 }

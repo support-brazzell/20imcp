@@ -7,13 +7,13 @@ export class GetPackageDomainRegistrarTransferStatus extends Tool {
   protected readonly config = {
     description: "Retrieve the cached registrar status of a pending domain transfer, if available.",
     inputSchema: {
-      packageId: idSchema.describe("Package ID or a domain on the package"),
-      domainId: idSchema.describe("Domain ID or domain name"),
+      packageID: idSchema.describe("Package ID or a domain on the package"),
+      domainID: idSchema.describe("Domain ID or domain name"),
     },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
   };
 
   protected async execute(args: Record<string, unknown>) {
-    return jsonResult(await this.api.get(`/package/${pathID(args.packageId)}/domain/${pathID(args.domainId)}/pendingTransferStatus`));
+    return jsonResult(await this.api.get(`/package/${pathID(args.packageID)}/domain/${pathID(args.domainID)}/pendingTransferStatus`));
   }
 }

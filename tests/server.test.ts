@@ -107,14 +107,14 @@ test("reports an invalid template response as a tool error", async () => {
 
 test("StackCP read-only tools use the documented routes and return JSON", async () => {
   const cases = [
-    { name: "list_stackcp_users_for_domain", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/stackUserList" },
-    { name: "list_stackcp_users_for_package", args: { packageId: "123" }, path: "/package/123/stackUserList" },
-    { name: "get_stackcp_user", args: { stackUserId: "a b" }, path: "/reseller/*/stackUser/a%20b" },
-    { name: "get_stackcp_user_ftp_locks", args: { stackUserId: "123" }, path: "/reseller/*/stackUser/123/ftpLocks" },
-    { name: "get_stackcp_user_grants", args: { stackUserId: "123" }, path: "/reseller/*/stackUser/123/grants" },
+    { name: "list_stackcp_users_for_domain", args: { packageID: "123", domainID: "example.com" }, path: "/package/123/domain/example.com/stackUserList" },
+    { name: "list_stackcp_users_for_package", args: { packageID: "123" }, path: "/package/123/stackUserList" },
+    { name: "get_stackcp_user", args: { stackUserID: "a b" }, path: "/reseller/*/stackUser/a%20b" },
+    { name: "get_stackcp_user_ftp_locks", args: { stackUserID: "123" }, path: "/reseller/*/stackUser/123/ftpLocks" },
+    { name: "get_stackcp_user_grants", args: { stackUserID: "123" }, path: "/reseller/*/stackUser/123/grants" },
     { name: "list_stackcp_tickets", args: {}, path: "/reseller/*/stackTicket" },
     { name: "get_stackcp_ticket_configuration", args: {}, path: "/reseller/*/stackTicket/configuration" },
-    { name: "get_stackcp_ticket", args: { stackTicketId: "123" }, path: "/reseller/*/stackTicket/123" },
+    { name: "get_stackcp_ticket", args: { stackTicketID: "123" }, path: "/reseller/*/stackTicket/123" },
     { name: "get_stackcp_user_configuration", args: { topLevel: true, skipUserDetail: false }, path: "/reseller/*/susers?topLevel=true&skipUserDetail=false" },
     { name: "check_stackcp_user_exists", args: { email: "user@example.com" }, path: "/reseller/*/explicitStackUserCheck" },
   ];
@@ -150,9 +150,9 @@ test("StackCP read-only tools use the documented routes and return JSON", async 
       }
     }
 
-    for (const stackUserId of ["", "..", "../grants", "\\example"]) {
+    for (const stackUserID of ["", "..", "../grants", "\\example"]) {
       request = undefined;
-      const result = await client.callTool({ name: "get_stackcp_user", arguments: { stackUserId } });
+      const result = await client.callTool({ name: "get_stackcp_user", arguments: { stackUserID } });
       assert.equal(result.isError, true);
       assert.equal(request, undefined);
     }
@@ -166,40 +166,40 @@ test("StackCP read-only tools use the documented routes and return JSON", async 
 test("hosting tools use the documented read-only routes", async () => {
   const cases = [
     { name: "list_packages", args: {}, path: "/package" },
-    { name: "get_package", args: { packageId: "123" }, path: "/package/123" },
-    { name: "get_package_website", args: { packageId: "123" }, path: "/package/123/web" },
-    { name: "get_package_website_summary", args: { packageId: "123" }, path: "/package/123/web/info" },
-    { name: "get_package_bandwidth_statistics", args: { packageId: "123" }, path: "/package/123/web/bandwidthStats" },
-    { name: "get_package_domain", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com" },
-    { name: "list_package_subdomains", args: { packageId: "123" }, path: "/package/123/web/subdomains" },
-    { name: "get_package_domain_contacts", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/contacts" },
-    { name: "get_package_document_roots", args: { packageId: "123" }, path: "/package/123/web/documentRoots" },
-    { name: "get_package_names", args: { packageId: "123" }, path: "/package/123/names" },
-    { name: "get_package_domain_premium_renewal_price", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/servicePrice" },
-    { name: "get_package_domain_registrar_transfer_status", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/pendingTransferStatus" },
-    { name: "get_package_domain_whois_disclosure", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/optOut" },
-    { name: "get_package_home_directory", args: { packageId: "123" }, path: "/package/123/web/homeDirectory" },
-    { name: "get_package_limits", args: { packageId: "123" }, path: "/package/123/limits" },
-    { name: "get_package_website_limits", args: { packageId: "123" }, path: "/package/123/web/limits" },
-    { name: "get_package_logs", args: { packageId: "123" }, path: "/package/123/web/logs" },
-    { name: "get_package_maintenance_mode", args: { packageId: "123" }, path: "/package/123/web/maintenanceMode" },
+    { name: "get_package", args: { packageID: "123" }, path: "/package/123" },
+    { name: "get_package_website", args: { packageID: "123" }, path: "/package/123/web" },
+    { name: "get_package_website_summary", args: { packageID: "123" }, path: "/package/123/web/info" },
+    { name: "get_package_bandwidth_statistics", args: { packageID: "123" }, path: "/package/123/web/bandwidthStats" },
+    { name: "get_package_domain", args: { packageID: "123", domainID: "example.com" }, path: "/package/123/domain/example.com" },
+    { name: "list_package_subdomains", args: { packageID: "123" }, path: "/package/123/web/subdomains" },
+    { name: "get_package_domain_contacts", args: { packageID: "123", domainID: "example.com" }, path: "/package/123/domain/example.com/contacts" },
+    { name: "get_package_document_roots", args: { packageID: "123" }, path: "/package/123/web/documentRoots" },
+    { name: "get_package_names", args: { packageID: "123" }, path: "/package/123/names" },
+    { name: "get_package_domain_premium_renewal_price", args: { packageID: "123", domainID: "example.com" }, path: "/package/123/domain/example.com/servicePrice" },
+    { name: "get_package_domain_registrar_transfer_status", args: { packageID: "123", domainID: "example.com" }, path: "/package/123/domain/example.com/pendingTransferStatus" },
+    { name: "get_package_domain_whois_disclosure", args: { packageID: "123", domainID: "example.com" }, path: "/package/123/domain/example.com/optOut" },
+    { name: "get_package_home_directory", args: { packageID: "123" }, path: "/package/123/web/homeDirectory" },
+    { name: "get_package_limits", args: { packageID: "123" }, path: "/package/123/limits" },
+    { name: "get_package_website_limits", args: { packageID: "123" }, path: "/package/123/web/limits" },
+    { name: "get_package_logs", args: { packageID: "123" }, path: "/package/123/web/logs" },
+    { name: "get_package_maintenance_mode", args: { packageID: "123" }, path: "/package/123/web/maintenanceMode" },
     { name: "get_package_totals", args: {}, path: "/reseller/*/packageCount" },
-    { name: "get_package_type_limits", args: { packageId: "123" }, path: "/package/123/bundleType/limits" },
+    { name: "get_package_type_limits", args: { packageID: "123" }, path: "/package/123/bundleType/limits" },
     { name: "list_package_types", args: {}, path: "/reseller/*/packageTypes" },
-    { name: "get_package_pending_clone", args: { packageId: "123" }, path: "/package/123/web/pendingClone" },
-    { name: "get_package_pending_split", args: { packageId: "123" }, path: "/package/123/web/pendingSplit" },
-    { name: "get_package_cloud_server_profile_id", args: { packageId: "123" }, path: "/package/123/web/profileId" },
-    { name: "get_package_domain_upstream_expiry_date", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/upstreamExpiryDate" },
-    { name: "get_package_domain_session_limits", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/sessionlimits" },
-    { name: "get_package_session_limits", args: { packageId: "123" }, path: "/package/123/sessionlimits" },
-    { name: "get_package_scheduled_tasks", args: { packageId: "123" }, path: "/package/123/web/tasks" },
-    { name: "get_package_latest_sitemap_job", args: { packageId: "123" }, path: "/package/123/web/sitemap" },
-    { name: "get_package_domain_whois", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/whois" },
-    { name: "get_package_application_pool_configuration", args: { packageId: "123" }, path: "/package/123/web/windowsConfiguration" },
-    { name: "get_package_monthly_usage", args: { packageId: "123" }, path: "/package/123/web/usage" },
-    { name: "get_package_domain_lock_status", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/canTransfer" },
-    { name: "get_package_domain_transfer_info", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/transferInfo" },
-    { name: "get_package_domain_pending_transfer", args: { packageId: "123", domainId: "example.com" }, path: "/package/123/domain/example.com/pendingTransfer" },
+    { name: "get_package_pending_clone", args: { packageID: "123" }, path: "/package/123/web/pendingClone" },
+    { name: "get_package_pending_split", args: { packageID: "123" }, path: "/package/123/web/pendingSplit" },
+    { name: "get_package_cloud_server_profile_id", args: { packageID: "123" }, path: "/package/123/web/profileId" },
+    { name: "get_package_domain_upstream_expiry_date", args: { packageID: "123", domainID: "example.com" }, path: "/package/123/domain/example.com/upstreamExpiryDate" },
+    { name: "get_package_domain_session_limits", args: { packageID: "123", domainID: "example.com" }, path: "/package/123/domain/example.com/sessionlimits" },
+    { name: "get_package_session_limits", args: { packageID: "123" }, path: "/package/123/sessionlimits" },
+    { name: "get_package_scheduled_tasks", args: { packageID: "123" }, path: "/package/123/web/tasks" },
+    { name: "get_package_latest_sitemap_job", args: { packageID: "123" }, path: "/package/123/web/sitemap" },
+    { name: "get_package_domain_whois", args: { packageID: "123", domainID: "example.com" }, path: "/package/123/domain/example.com/whois" },
+    { name: "get_package_application_pool_configuration", args: { packageID: "123" }, path: "/package/123/web/windowsConfiguration" },
+    { name: "get_package_monthly_usage", args: { packageID: "123" }, path: "/package/123/web/usage" },
+    { name: "get_package_domain_lock_status", args: { packageID: "123", domainID: "example.com" }, path: "/package/123/domain/example.com/canTransfer" },
+    { name: "get_package_domain_transfer_info", args: { packageID: "123", domainID: "example.com" }, path: "/package/123/domain/example.com/transferInfo" },
+    { name: "get_package_domain_pending_transfer", args: { packageID: "123", domainID: "example.com" }, path: "/package/123/domain/example.com/pendingTransfer" },
   ];
   const originalFetch = globalThis.fetch;
   let url = "";
@@ -231,7 +231,7 @@ test("hosting tools use the documented read-only routes", async () => {
         url = "";
         const encodedResult = await client.callTool({ name: item.name, arguments: encodedArgs });
         assert.notEqual(encodedResult.isError, true, `${item.name}: encoded ${key}`);
-        const original = key === "packageId" ? "123" : "example.com";
+        const original = key === "packageID" ? "123" : "example.com";
         assert.equal(url, `https://api.20i.com${item.path.replace(original, "a%20b")}`, item.name);
 
         for (const invalid of [undefined, "", "../escape", "\\escape"]) {
@@ -256,11 +256,11 @@ test("hosting tools use the documented read-only routes", async () => {
 
 test("read-only hosting POST tools use the documented routes and request bodies", async () => {
   const cases = [
-    { name: "get_domain_maximum_renewal_period", args: { packageId: "123", domainId: "example.com", expiryDate: "2026-04-01" }, path: "/package/123/domain/example.com/renewalMultipleMaxHintFor", body: { expiryDate: "2026-04-01" } },
-    { name: "check_package_hostname", args: { packageId: "123", domain: "example.com" }, path: "/package/123/web/domainCheck", body: { domain: "example.com" } },
+    { name: "get_domain_maximum_renewal_period", args: { packageID: "123", domainID: "example.com", expiryDate: "2026-04-01" }, path: "/package/123/domain/example.com/renewalMultipleMaxHintFor", body: { expiryDate: "2026-04-01" } },
+    { name: "check_package_hostname", args: { packageID: "123", domain: "example.com" }, path: "/package/123/web/domainCheck", body: { domain: "example.com" } },
     { name: "get_bulk_sitemap_jobs", args: {}, path: "/hosting/handleBulkSitemapGeneration", body: {} },
-    { name: "get_package_disk_usage_report", args: { packageId: "123", reportId: "42" }, path: "/package/123/web/diskUsage", body: { reportId: "42" } },
-    { name: "get_package_type_default_pages", args: { packageTypeId: "123" }, path: "/reseller/*/packageTypeBrand", body: { packageid: "123" } },
+    { name: "get_package_disk_usage_report", args: { packageID: "123", reportID: "42" }, path: "/package/123/web/diskUsage", body: { reportId: "42" } },
+    { name: "get_package_type_default_pages", args: { packageTypeID: "123" }, path: "/reseller/*/packageTypeBrand", body: { packageid: "123" } },
   ];
   const originalFetch = globalThis.fetch;
   let request: { url: string; init?: RequestInit } | undefined;
@@ -291,7 +291,7 @@ test("read-only hosting POST tools use the documented routes and request bodies"
     }
 
     request = undefined;
-    const invalid = await client.callTool({ name: "get_domain_maximum_renewal_period", arguments: { packageId: "../bad", domainId: "example.com", expiryDate: "2026-04-01" } });
+    const invalid = await client.callTool({ name: "get_domain_maximum_renewal_period", arguments: { packageID: "../bad", domainID: "example.com", expiryDate: "2026-04-01" } });
     assert.equal(invalid.isError, true);
     assert.equal(request, undefined);
   } finally {
@@ -413,14 +413,14 @@ test("SSL tools retrieve certificates and HTTPS status without writes", async ()
     for (const item of cases) {
       requestURL = "";
       assert.equal(tools.find((tool) => tool.name === item.name)?.annotations?.readOnlyHint, true);
-      const result = await client.callTool({ name: item.name, arguments: { packageId: "123" } });
+      const result = await client.callTool({ name: item.name, arguments: { packageID: "123" } });
       assert.notEqual(result.isError, true, item.name);
       assert.equal(requestURL, `https://api.20i.com${item.path}`);
       assert.deepEqual(result.content, [{ type: "text", text: JSON.stringify(item.result) }]);
     }
 
     requestURL = "";
-    const invalid = await client.callTool({ name: "get_force_https_status", arguments: { packageId: "../escape" } });
+    const invalid = await client.callTool({ name: "get_force_https_status", arguments: { packageID: "../escape" } });
     assert.equal(invalid.isError, true);
     assert.equal(requestURL, "");
   } finally {
@@ -432,11 +432,11 @@ test("SSL tools retrieve certificates and HTTPS status without writes", async ()
 
 test("PHP tools retrieve read-only configuration using documented routes", async () => {
   const cases = [
-    { name: "list_available_php_versions", args: { packageId: "123" }, path: "/package/123/web/availablePhpVersions", result: ["8.3", "8.4"] },
-    { name: "get_custom_php_directives", args: { packageId: "123", phpConfigId: "456" }, path: "/package/123/web/phpConfig/456", result: null },
-    { name: "get_allowed_php_configuration", args: { packageId: "123" }, path: "/package/123/web/allowedPhpConfiguration", result: [{ DirectiveDefault: "128M", DirectiveName: "memory_limit", DirectiveType: "string" }] },
-    { name: "get_php_runtime_configuration", args: { packageId: "123" }, path: "/package/123/web/phpRuntimeConfig", result: { ioncube_enabled: true } },
-    { name: "get_php_version", args: { packageId: "123" }, path: "/package/123/web/phpVersion", result: "8.4" },
+    { name: "list_available_php_versions", args: { packageID: "123" }, path: "/package/123/web/availablePhpVersions", result: ["8.3", "8.4"] },
+    { name: "get_custom_php_directives", args: { packageID: "123", phpConfigID: "456" }, path: "/package/123/web/phpConfig/456", result: null },
+    { name: "get_allowed_php_configuration", args: { packageID: "123" }, path: "/package/123/web/allowedPhpConfiguration", result: [{ DirectiveDefault: "128M", DirectiveName: "memory_limit", DirectiveType: "string" }] },
+    { name: "get_php_runtime_configuration", args: { packageID: "123" }, path: "/package/123/web/phpRuntimeConfig", result: { ioncube_enabled: true } },
+    { name: "get_php_version", args: { packageID: "123" }, path: "/package/123/web/phpVersion", result: "8.4" },
   ];
   const originalFetch = globalThis.fetch;
   let requestURL = "";
@@ -465,7 +465,7 @@ test("PHP tools retrieve read-only configuration using documented routes", async
     }
 
     requestURL = "";
-    const invalid = await client.callTool({ name: "get_custom_php_directives", arguments: { packageId: "123", phpConfigId: "../escape" } });
+    const invalid = await client.callTool({ name: "get_custom_php_directives", arguments: { packageID: "123", phpConfigID: "../escape" } });
     assert.equal(invalid.isError, true);
     assert.equal(requestURL, "");
   } finally {
@@ -502,14 +502,14 @@ test("redirect and cache tools use the documented read-only routes", async () =>
     for (const item of cases) {
       requestURL = "";
       assert.equal(tools.find((tool) => tool.name === item.name)?.annotations?.readOnlyHint, true);
-      const result = await client.callTool({ name: item.name, arguments: { packageId: "123" } });
+      const result = await client.callTool({ name: item.name, arguments: { packageID: "123" } });
       assert.notEqual(result.isError, true, item.name);
       assert.equal(requestURL, `https://api.20i.com${item.path}`);
       assert.deepEqual(result.content, [{ type: "text", text: JSON.stringify(item.result) }]);
     }
 
     requestURL = "";
-    const invalid = await client.callTool({ name: "get_site_redirects", arguments: { packageId: "../escape" } });
+    const invalid = await client.callTool({ name: "get_site_redirects", arguments: { packageID: "../escape" } });
     assert.equal(invalid.isError, true);
     assert.equal(requestURL, "");
   } finally {
@@ -521,8 +521,8 @@ test("redirect and cache tools use the documented read-only routes", async () =>
 
 test("Website Turbo tools list and retrieve services", async () => {
   const cases = [
-    { name: "list_website_turbo_services", args: {}, path: "/website_turbo", result: [{ id: "123", packageId: null }] },
-    { name: "get_website_turbo_service", args: { websiteTurboId: "123" }, path: "/website_turbo/123", result: { id: "123", packageId: null } },
+    { name: "list_website_turbo_services", args: {}, path: "/website_turbo", result: [{ id: "123", packageID: null }] },
+    { name: "get_website_turbo_service", args: { websiteTurboID: "123" }, path: "/website_turbo/123", result: { id: "123", packageID: null } },
   ];
   const originalFetch = globalThis.fetch;
   let requestURL = "";
@@ -551,7 +551,7 @@ test("Website Turbo tools list and retrieve services", async () => {
     }
 
     requestURL = "";
-    const invalid = await client.callTool({ name: "get_website_turbo_service", arguments: { websiteTurboId: "../escape" } });
+    const invalid = await client.callTool({ name: "get_website_turbo_service", arguments: { websiteTurboID: "../escape" } });
     assert.equal(invalid.isError, true);
     assert.equal(requestURL, "");
   } finally {
@@ -590,14 +590,14 @@ test("application tools use read-only routes", async () => {
     for (const item of cases) {
       requestURL = "";
       assert.equal(tools.find((tool) => tool.name === item.name)?.annotations?.readOnlyHint, true);
-      const result = await client.callTool({ name: item.name, arguments: { packageId: "123" } });
+      const result = await client.callTool({ name: item.name, arguments: { packageID: "123" } });
       assert.notEqual(result.isError, true, item.name);
       assert.equal(requestURL, `https://api.20i.com${item.path}`);
       assert.deepEqual(result.content, [{ type: "text", text: JSON.stringify(item.result) }]);
     }
 
     requestURL = "";
-    const invalid = await client.callTool({ name: "get_pending_one_click_install", arguments: { packageId: "../escape" } });
+    const invalid = await client.callTool({ name: "get_pending_one_click_install", arguments: { packageID: "../escape" } });
     assert.equal(invalid.isError, true);
     assert.equal(requestURL, "");
   } finally {

@@ -35,7 +35,11 @@ export class APIClient {
     return this.post("/reseller/*/packageTypeBrand", { packageid: packageTypeID });
   }
 
-  private async post(path: string, body: object): Promise<unknown> {
+  async post(path: string, body: object): Promise<unknown> {
+    if (body === null || typeof body !== "object" || Array.isArray(body)) {
+      throw new Error("API request body must be a JSON object");
+    }
+
     return this.request(path, {
       method: "POST",
       body: JSON.stringify(body),

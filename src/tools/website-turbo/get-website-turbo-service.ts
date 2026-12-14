@@ -6,11 +6,11 @@ export class GetWebsiteTurboService extends Tool {
   protected readonly name = "get_website_turbo_service";
   protected readonly config = {
     description: "Retrieve a Website Turbo service and its assigned package, if any.",
-    inputSchema: { websiteTurboId: idSchema.describe("Website Turbo ID from list_website_turbo_services") },
+    inputSchema: { websiteTurboID: idSchema.describe("Website Turbo ID from list_website_turbo_services") },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
   };
 
   protected async execute(args: Record<string, unknown>) {
-    return jsonResult(await this.api.get(`/website_turbo/${pathID(args.websiteTurboId)}`));
+    return jsonResult(await this.api.get(`/website_turbo/${pathID(args.websiteTurboID)}`));
   }
 }

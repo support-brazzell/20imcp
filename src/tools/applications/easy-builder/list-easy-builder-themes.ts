@@ -6,11 +6,11 @@ export class ListEasyBuilderThemes extends Tool {
   protected readonly name = "list_easy_builder_themes";
   protected readonly config = {
     description: "List Easy Builder themes available for a package.",
-    inputSchema: { packageId: idSchema.describe("Package ID or a domain on the package") },
+    inputSchema: { packageID: idSchema.describe("Package ID or a domain on the package") },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
   };
 
   protected async execute(args: Record<string, unknown>) {
-    return jsonResult(await this.api.get(`/package/${pathID(args.packageId)}/web/easyBuilderTheme`));
+    return jsonResult(await this.api.get(`/package/${pathID(args.packageID)}/web/easyBuilderTheme`));
   }
 }

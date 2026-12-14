@@ -6,11 +6,11 @@ export class GetPackageDomainTransferInfo extends Tool {
   protected readonly name = "get_package_domain_transfer_info";
   protected readonly config = {
     description: "Retrieve transfer information for a domain.",
-    inputSchema: { packageId: idSchema.describe("Package ID or domain on the package"), domainId: idSchema.describe("Domain ID or name") },
+    inputSchema: { packageID: idSchema.describe("Package ID or domain on the package"), domainID: idSchema.describe("Domain ID or name") },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
   };
 
   protected async execute(args: Record<string, unknown>) {
-    return jsonResult(await this.api.get(`/package/${pathID(args.packageId)}/domain/${pathID(args.domainId)}/transferInfo`));
+    return jsonResult(await this.api.get(`/package/${pathID(args.packageID)}/domain/${pathID(args.domainID)}/transferInfo`));
   }
 }

@@ -2,12 +2,12 @@
 
 Source: [20i Reseller API documentation](https://my.20i.com/reseller/apiDoc) (sign-in required), reviewed December 9, 2026.
 
-Each checkbox represents an operation in the 20i documentation. Check an item when the MCP server implements and verifies it. Unchecked items may be unimplemented or awaiting verification; their presence does not imply approval to expose or execute write operations.
+Each checkbox represents an operation in the 20i documentation. Check an item only when the MCP server implements and verifies it. Unchecked items may be unimplemented, intentionally excluded, or awaiting verification; their presence does not imply approval to expose or execute write operations. Coverage is partial and does not imply that every documented operation is implemented.
 
 ## Account & Settings
 
 - [x] Retrieve Account Balance
-- [ ] Update Reseller Settings
+- [x] Update Reseller Settings
 - [x] Retrieve Known Service Change Requests
 
 ## Order & Renew Services
@@ -65,7 +65,7 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 - [x] Retrieve Information About a Package
 - [x] Retrieve Website Information for a Package
 - [x] Retrieve Website Summary for a Package
-- [ ] Add a Hosting Package
+- [x] Add a Hosting Package
 - [ ] Add a Hosting Package Allowance
 - [ ] Update Hosting Package Allowances
 - [ ] Retrieve or Update Default Pages for a Package Type (retrieve implemented; update not implemented)
@@ -108,24 +108,24 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 ## StackCP Users
 
 - [x] Retrieve the Password Reset Email Template
-- [ ] Set the Password Reset Email Template
+- [x] Set the Password Reset Email Template
 - [x] List StackCP Users for a Domain
 - [x] List StackCP Users for a Package
-- [ ] Send a Password Reset Email
+- [x] Send a Password Reset Email
 - [x] Retrieve a StackCP User
 - [x] Retrieve FTP Locks for a StackCP User
 - [x] Retrieve Grants for a StackCP User
 - [ ] Retrieve a StackCP User Package Allowance
-- [ ] Add a Package to a StackCP User Package Allowance
+- [x] Add a Package to a StackCP User Package Allowance
 - [ ] Set the Packages on a StackCP User Package Allowance
 - [x] List StackCP Tickets
 - [x] Retrieve StackCP Ticket Configuration
 - [x] Retrieve a StackCP Ticket
-- [ ] Reply to a StackCP Ticket
+- [x] Reply to a StackCP Ticket
 - [x] Check if a StackCP User Exists
 - [x] Retrieve StackCP User Configuration
 - [ ] Create or Update StackCP Users
-- [ ] Send a Welcome Email
+- [x] Send a Welcome Email
 
 ## Domain Names
 
@@ -141,8 +141,8 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 ## DNS & Nameservers
 
 - [ ] Check Maximum Number of Nameservers for a Domain
-- [ ] Update Nameservers for a Domain Name
-- [ ] Retrieve Nameservers for a Domain
+- [x] Update Nameservers for a Domain Name
+- [x] Retrieve Nameservers for a Domain
 - [ ] Add Google Apps DNS
 - [ ] Retrieve Google Apps DNS
 - [ ] Add Google Apps Mail DNS
@@ -185,7 +185,7 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 ## SSL/TLS Certificates
 
 - [ ] Resend SSL Approval Email
-- [ ] Add a Free SSL Certificate
+- [x] Add a Free SSL Certificate
 - [x] Retrieve Installed SSL Certificates
 - [ ] Remove an SSL Certificate
 - [x] Retrieve Force HTTPS Status
@@ -194,11 +194,11 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 
 ## WordPress
 
-- [ ] Amend/Remove a WordPress Plugin
-- [ ] Retrieve Installed WordPress Plugins
+- [x] Amend/Remove a WordPress Plugin
+- [x] Retrieve Installed WordPress Plugins
 - [ ] Clone a WordPress Site to or from Staging
 - [ ] Check WordPress Staging Status
-- [ ] Retrieve WordPress Administrator Users
+- [x] Retrieve WordPress Administrator Users
 - [ ] List WordPress Blueprints
 - [ ] Toggle a WordPress Blueprint
 - [ ] Retrieve WordPress Checksum Report
@@ -220,11 +220,11 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 
 ## CDN
 
-- [ ] List CDN Features
-- [ ] Retrieve a CDN Feature
+- [x] List CDN Features
+- [x] Retrieve a CDN Feature
 - [ ] Purge CDN Cache for Multiple Packages
-- [ ] Add a CDN Feature
-- [ ] Add Multiple CDN Features
+- [x] Add a CDN Feature
+- [x] Add Multiple CDN Features
 - [ ] Retrieve CDN Cache Report
 - [ ] Delete a CDN Security Header
 - [ ] Delete All CDN Security Headers
@@ -240,10 +240,10 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 
 ## Security & Access
 
-- [ ] Retrieve Blocked Countries
-- [ ] Set Blocked Countries
-- [ ] Retrieve Blocked IP Addresses
-- [ ] Set Blocked IP Addresses
+- [x] Retrieve Blocked Countries
+- [x] Set Blocked Countries
+- [x] Retrieve Blocked IP Addresses
+- [x] Set Blocked IP Addresses
 - [ ] Set Hotlinking Configuration
 - [ ] Retrieve Hotlinking Configuration
 - [ ] Set Blocked Countries for Multiple Packages
@@ -268,7 +268,7 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 ## Applications
 
 - [x] List Installed Applications
-- [ ] Add, Remove, or Update an Application
+- [x] Add, Remove, or Update an Application
 - [x] Retrieve Installed Applications by Type Code
 - [ ] Delete an Easy Builder Instance
 - [ ] Install an Easy Builder Instance
@@ -282,18 +282,18 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 
 ## Databases
 
-- [ ] Assign an MSSQL Database to a Package
-- [ ] Retrieve a Database
-- [ ] Retrieve a Database User
-- [ ] List MSSQL Databases
-- [ ] Retrieve MSSQL Databases for a Package
-- [ ] Create an MSSQL Database
-- [ ] Remove an MSSQL Database
-- [ ] Retrieve MySQL Databases
-- [ ] Create a MySQL Database
-- [ ] Remove a MySQL Database
+- [x] Assign an MSSQL Database to a Package
+- [x] Retrieve a Database
+- [x] Retrieve a Database User
+- [x] List MSSQL Databases
+- [x] Retrieve MSSQL Databases for a Package
+- [x] Create an MSSQL Database
+- [x] Remove an MSSQL Database
+- [x] Retrieve MySQL Databases
+- [x] Create a MySQL Database
+- [x] Remove a MySQL Database
 - [ ] Update a MySQL User's Password
-- [ ] Retrieve an MSSQL Database
+- [x] Retrieve an MSSQL Database
 
 ## PHP Configuration
 
@@ -302,14 +302,14 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 - [x] Retrieve Allowed PHP Configuration
 - [ ] Update Custom PHP Directives
 - [x] Retrieve PHP Runtime Configuration
-- [ ] Set PHP Runtime Configuration
+- [x] Set PHP Runtime Configuration
 - [x] Retrieve the PHP Version
 - [ ] Set the PHP Version
 
 ## Redirects & Caching
 
 - [x] Retrieve Directory Index Files
-- [ ] Set Directory Index Configuration
+- [x] Set Directory Index Configuration
 - [x] Retrieve Directory Indexing State
 - [ ] Set Directory Indexing Configuration
 - [x] Retrieve Redirects for a Site
@@ -325,12 +325,12 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 - [ ] Set a Cloud Server's Optimisation Profile
 - [ ] Reset a Cloud Server's Optimisation Profile
 - [ ] Delete Packages from a Cloud Server
-- [ ] Retrieve a Cloud Server
+- [x] Retrieve a Cloud Server
 - [ ] Retrieve Package Creation Limits for a Cloud Server
-- [ ] List Cloud Servers
-- [ ] List Cloud Server Providers
+- [x] List Cloud Servers
+- [x] List Cloud Server Providers
 - [ ] List Cloud Server Specs and Zones for a Provider
-- [ ] Retrieve a Cloud Server's Name
+- [x] Retrieve a Cloud Server's Name
 - [ ] Set a Cloud Server's Name
 - [ ] Order a Cloud Server
 - [ ] Renew a Cloud Server
@@ -343,52 +343,58 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 ## VPS
 
 - [ ] Activate/Deactivate VPS
-- [ ] Retrieve a VPS Add-on
-- [ ] List VPS Backups
+- [x] Retrieve a VPS Add-on
+- [x] List VPS Backups
 - [ ] Update VPS Backup Settings
 - [ ] Cancel a VPS
 - [ ] Set the Root Password for a VPS
-- [ ] Retrieve cPanel Information
-- [ ] List VPS Disks
+- [x] Retrieve cPanel Information
+- [x] List VPS Disks
 - [ ] Update Reverse DNS
-- [ ] Retrieve Reverse DNS Configuration
-- [ ] Retrieve VPS Information
+- [x] Retrieve Reverse DNS Configuration
+- [x] Retrieve VPS Information
 - [ ] Add an IPv6 Address
 - [ ] Retrieve Feature Limits for a Service
 - [ ] Set the VPS Name
-- [ ] Retrieve the VPS Name
-- [ ] Retrieve Available Operating Systems
+- [x] Retrieve the VPS Name
+- [x] Retrieve Available Operating Systems
 - [ ] Reboot a VPS
 - [ ] Rebuild a VPS
 - [ ] Shut Down a VPS
 - [ ] Start a VPS
-- [ ] Retrieve VNC Information
+- [x] Retrieve VNC Information
 - [ ] Lock VNC
 - [ ] Unlock VNC
 - [ ] List VPS Services
 
 ## Website Turbo
 
-- [ ] Assign a Package to Website Turbo
+- [x] Assign a Package to Website Turbo
 - [x] Retrieve a Website Turbo Service
 - [x] List Website Turbo Services
 - [ ] Unassign a Package from Website Turbo
 
 ## Timeline Backups
 
-- [ ] List Database Timeline Storage Items
-- [ ] List Database Snapshot Jobs
-- [ ] List All Timeline Storage Items for a Package
-- [ ] List Mailbox Snapshot Jobs
-- [ ] Retrieve Timeline Storage site item
-- [ ] Retrieve Your Timeline Storage Service
-- [ ] List Timeline Storage Services
-- [ ] List Web Snapshot Jobs
-- [ ] List Mailbox Timeline Storage Items
+- [x] List Database Timeline Storage Items
+- [x] List Database Snapshot Jobs
+- [x] List All Timeline Storage Items for a Package
+- [x] List Mailbox Snapshot Jobs
+- [x] Retrieve Timeline Storage site item
+- [x] Retrieve Your Timeline Storage Service
+- [x] List Timeline Storage Services
+- [x] List Web Snapshot Jobs
+- [x] List Mailbox Timeline Storage Items
 - [ ] Restore a Database Snapshot
 - [ ] Restore a Mailbox Snapshot
 - [ ] Restore a Web Snapshot
 - [ ] Take a Database Snapshot
 - [ ] Take a Mailbox Snapshot
 - [ ] Take a Web Snapshot
-- [ ] List Web Timeline Storage Items
+- [x] List Web Timeline Storage Items
+
+## Integration notes
+
+- Mutating tools, including the StackCP password-reset action that uses HTTP GET, are excluded from registration by default. Set `TWENTYI_READ_ONLY=false` to register write tools.
+- Account, Hosting Packages, StackCP, DNS, SSL, WordPress, CDN, Security & Access, Applications, Databases, PHP Configuration, Redirects & Caching, Cloud Servers, VPS, Website Turbo, and Timeline Backups have the partial implementations checked above; unchecked operations in those sections remain unimplemented or unverified.
+- The StackCP user package allowance retrieval tool was intentionally removed and remains excluded. Domain privacy and domain limits remain excluded because the documented endpoints returned HTTP 404. Operations with unverified request schemas or effects, including ambiguous routes and unsupported operations, remain unchecked rather than being inferred.

@@ -6,11 +6,11 @@ export class GetStackCPTicket extends Tool {
   protected readonly name = "get_stackcp_ticket";
   protected readonly config = {
     description: "Retrieve a StackCP ticket and its updates, including internal notes.",
-    inputSchema: { stackTicketId: idSchema.describe("StackCP ticket ID") },
+    inputSchema: { stackTicketID: idSchema.describe("StackCP ticket ID") },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
   };
 
   protected async execute(args: Record<string, unknown>) {
-    return jsonResult(await this.api.get(`/reseller/*/stackTicket/${pathID(args.stackTicketId)}`));
+    return jsonResult(await this.api.get(`/reseller/*/stackTicket/${pathID(args.stackTicketID)}`));
   }
 }

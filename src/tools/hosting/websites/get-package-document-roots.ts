@@ -6,11 +6,11 @@ export class GetPackageDocumentRoots extends Tool {
   protected readonly name = "get_package_document_roots";
   protected readonly config = {
     description: "Retrieve document roots for the DNS names on a hosting package.",
-    inputSchema: { packageId: idSchema.describe("Package ID or a domain on the package") },
+    inputSchema: { packageID: idSchema.describe("Package ID or a domain on the package") },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
   };
 
   protected async execute(args: Record<string, unknown>) {
-    return jsonResult(await this.api.get(`/package/${pathID(args.packageId)}/web/documentRoots`));
+    return jsonResult(await this.api.get(`/package/${pathID(args.packageID)}/web/documentRoots`));
   }
 }

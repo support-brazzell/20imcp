@@ -6,11 +6,11 @@ export class ListStackCPUsersForPackage extends Tool {
   protected readonly name = "list_stackcp_users_for_package";
   protected readonly config = {
     description: "List StackCP users granted access to a package.",
-    inputSchema: { packageId: idSchema.describe("Package ID or a domain on the package") },
+    inputSchema: { packageID: idSchema.describe("Package ID or a domain on the package") },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
   };
 
   protected async execute(args: Record<string, unknown>) {
-    return jsonResult(await this.api.get(`/package/${pathID(args.packageId)}/stackUserList`));
+    return jsonResult(await this.api.get(`/package/${pathID(args.packageID)}/stackUserList`));
   }
 }
