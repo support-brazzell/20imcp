@@ -6,9 +6,9 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 
 ## Account & Settings
 
-- [ ] Retrieve Account Balance
+- [x] Retrieve Account Balance
 - [ ] Update Reseller Settings
-- [ ] Retrieve Known Service Change Requests
+- [x] Retrieve Known Service Change Requests
 
 ## Order & Renew Services
 
@@ -186,9 +186,9 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 
 - [ ] Resend SSL Approval Email
 - [ ] Add a Free SSL Certificate
-- [ ] Retrieve Installed SSL Certificates
+- [x] Retrieve Installed SSL Certificates
 - [ ] Remove an SSL Certificate
-- [ ] Retrieve Force HTTPS Status
+- [x] Retrieve Force HTTPS Status
 - [ ] Force HTTPS for a Site
 - [ ] Install an External SSL Certificate
 
@@ -267,17 +267,17 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 
 ## Applications
 
-- [ ] List Installed Applications
+- [x] List Installed Applications
 - [ ] Add, Remove, or Update an Application
-- [ ] Retrieve Installed Applications by Type Code
+- [x] Retrieve Installed Applications by Type Code
 - [ ] Delete an Easy Builder Instance
 - [ ] Install an Easy Builder Instance
 - [ ] Set the Easy Builder Theme
-- [ ] List Easy Builder Themes
-- [ ] List Easy Builder Instances
-- [ ] List Available One-Click Applications
+- [x] List Easy Builder Themes
+- [x] List Easy Builder Instances
+- [x] List Available One-Click Applications
 - [ ] Install a One-Click Application
-- [ ] Retrieve a Pending One-Click Install
+- [x] Retrieve a Pending One-Click Install
 - [ ] Reinstall Software
 
 ## Databases
@@ -297,24 +297,24 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 
 ## PHP Configuration
 
-- [ ] Retrieve Available PHP Versions
-- [ ] Retrieve Custom PHP Directives
-- [ ] Retrieve Allowed PHP Configuration
+- [x] Retrieve Available PHP Versions
+- [x] Retrieve Custom PHP Directives
+- [x] Retrieve Allowed PHP Configuration
 - [ ] Update Custom PHP Directives
-- [ ] Retrieve PHP Runtime Configuration
+- [x] Retrieve PHP Runtime Configuration
 - [ ] Set PHP Runtime Configuration
-- [ ] Retrieve the PHP Version
+- [x] Retrieve the PHP Version
 - [ ] Set the PHP Version
 
 ## Redirects & Caching
 
-- [ ] Retrieve Directory Index Files
+- [x] Retrieve Directory Index Files
 - [ ] Set Directory Index Configuration
-- [ ] Retrieve Directory Indexing State
+- [x] Retrieve Directory Indexing State
 - [ ] Set Directory Indexing Configuration
-- [ ] Retrieve Redirects for a Site
+- [x] Retrieve Redirects for a Site
 - [ ] Create/Update a Web Redirect
-- [ ] Retrieve StackCache Settings
+- [x] Retrieve StackCache Settings
 - [ ] Set StackCache Settings
 
 ## Cloud Servers
@@ -370,8 +370,8 @@ Each checkbox represents an operation in the 20i documentation. Check an item wh
 ## Website Turbo
 
 - [ ] Assign a Package to Website Turbo
-- [ ] Retrieve a Website Turbo Service
-- [ ] List Website Turbo Services
+- [x] Retrieve a Website Turbo Service
+- [x] List Website Turbo Services
 - [ ] Unassign a Package from Website Turbo
 
 ## Timeline Backups

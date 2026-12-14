@@ -349,3 +349,260 @@ test("domain tools use documented routes and parse newline-delimited search resu
     globalThis.fetch = originalFetch;
   }
 });
+
+test("account tools retrieve the documented read-only resources", async () => {
+  const cases = [
+    { name: "get_account_balance", path: "/reseller/*/accountBalance", result: { balance: "12.34" } },
+    { name: "list_service_change_requests", path: "/reseller/*/serviceChangeData", result: [{ id: "1", status: "pending" }] },
+  ];
+  const originalFetch = globalThis.fetch;
+  let requestURL = "";
+  globalThis.fetch = async (input, init) => {
+    requestURL = String(input);
+    assert.equal(init?.method, undefined);
+    assert.deepEqual(init?.headers, { Authorization: "Bearer dGVzdC1rZXk=" });
+    const item = cases.find((entry) => `https://api.20i.com${entry.path}` === requestURL);
+    assert.ok(item);
+    return Response.json(item.result);
+  };
+  const server = createServer(new APIClient("test-key"));
+  const client = new Client({ name: "test-client", version: "1.0.0" });
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+
+  try {
+    await server.connect(serverTransport);
+    await client.connect(clientTransport);
+    const { tools } = await client.listTools();
+    for (const item of cases) {
+      requestURL = "";
+      assert.equal(tools.find((tool) => tool.name === item.name)?.annotations?.readOnlyHint, true);
+      const result = await client.callTool({ name: item.name, arguments: {} });
+      assert.notEqual(result.isError, true, item.name);
+      assert.equal(requestURL, `https://api.20i.com${item.path}`);
+      assert.deepEqual(result.content, [{ type: "text", text: JSON.stringify(item.result) }]);
+    }
+  } finally {
+    await client.close();
+    await server.close();
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("SSL tools retrieve certificates and HTTPS status without writes", async () => {
+  const cases = [
+    { name: "list_installed_ssl_certificates", path: "/package/123/web/certificates", result: [{ id: "1", certificatePem: "example", commonName: "example.org" }] },
+    { name: "get_force_https_status", path: "/package/123/web/forceSSL", result: true },
+  ];
+  const originalFetch = globalThis.fetch;
+  let requestURL = "";
+  globalThis.fetch = async (input, init) => {
+    requestURL = String(input);
+    assert.equal(init?.method, undefined);
+    const item = cases.find((entry) => `https://api.20i.com${entry.path}` === requestURL);
+    assert.ok(item);
+    return Response.json(item.result);
+  };
+  const server = createServer(new APIClient("test-key"));
+  const client = new Client({ name: "test-client", version: "1.0.0" });
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+
+  try {
+    await server.connect(serverTransport);
+    await client.connect(clientTransport);
+    const { tools } = await client.listTools();
+    for (const item of cases) {
+      requestURL = "";
+      assert.equal(tools.find((tool) => tool.name === item.name)?.annotations?.readOnlyHint, true);
+      const result = await client.callTool({ name: item.name, arguments: { packageId: "123" } });
+      assert.notEqual(result.isError, true, item.name);
+      assert.equal(requestURL, `https://api.20i.com${item.path}`);
+      assert.deepEqual(result.content, [{ type: "text", text: JSON.stringify(item.result) }]);
+    }
+
+    requestURL = "";
+    const invalid = await client.callTool({ name: "get_force_https_status", arguments: { packageId: "../escape" } });
+    assert.equal(invalid.isError, true);
+    assert.equal(requestURL, "");
+  } finally {
+    await client.close();
+    await server.close();
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("PHP tools retrieve read-only configuration using documented routes", async () => {
+  const cases = [
+    { name: "list_available_php_versions", args: { packageId: "123" }, path: "/package/123/web/availablePhpVersions", result: ["8.3", "8.4"] },
+    { name: "get_custom_php_directives", args: { packageId: "123", phpConfigId: "456" }, path: "/package/123/web/phpConfig/456", result: null },
+    { name: "get_allowed_php_configuration", args: { packageId: "123" }, path: "/package/123/web/allowedPhpConfiguration", result: [{ DirectiveDefault: "128M", DirectiveName: "memory_limit", DirectiveType: "string" }] },
+    { name: "get_php_runtime_configuration", args: { packageId: "123" }, path: "/package/123/web/phpRuntimeConfig", result: { ioncube_enabled: true } },
+    { name: "get_php_version", args: { packageId: "123" }, path: "/package/123/web/phpVersion", result: "8.4" },
+  ];
+  const originalFetch = globalThis.fetch;
+  let requestURL = "";
+  globalThis.fetch = async (input, init) => {
+    requestURL = String(input);
+    assert.equal(init?.method, undefined);
+    const item = cases.find((entry) => `https://api.20i.com${entry.path}` === requestURL);
+    assert.ok(item);
+    return Response.json(item.result);
+  };
+  const server = createServer(new APIClient("test-key"));
+  const client = new Client({ name: "test-client", version: "1.0.0" });
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+
+  try {
+    await server.connect(serverTransport);
+    await client.connect(clientTransport);
+    const { tools } = await client.listTools();
+    for (const item of cases) {
+      requestURL = "";
+      assert.equal(tools.find((tool) => tool.name === item.name)?.annotations?.readOnlyHint, true);
+      const result = await client.callTool({ name: item.name, arguments: item.args });
+      assert.notEqual(result.isError, true, item.name);
+      assert.equal(requestURL, `https://api.20i.com${item.path}`);
+      assert.deepEqual(result.content, [{ type: "text", text: JSON.stringify(item.result) }]);
+    }
+
+    requestURL = "";
+    const invalid = await client.callTool({ name: "get_custom_php_directives", arguments: { packageId: "123", phpConfigId: "../escape" } });
+    assert.equal(invalid.isError, true);
+    assert.equal(requestURL, "");
+  } finally {
+    await client.close();
+    await server.close();
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("redirect and cache tools use the documented read-only routes", async () => {
+  const cases = [
+    { name: "get_directory_index", path: "/package/123/web/directoryIndex", result: "index.php index.html" },
+    { name: "get_directory_indexing_state", path: "/package/123/web/directoryIndexing", result: { result: false } },
+    { name: "get_site_redirects", path: "/package/123/web/redirects", result: null },
+    { name: "get_stackcache_settings", path: "/package/123/web/stackCache", result: { css: "3600", dynamic: null } },
+  ];
+  const originalFetch = globalThis.fetch;
+  let requestURL = "";
+  globalThis.fetch = async (input, init) => {
+    requestURL = String(input);
+    assert.equal(init?.method, undefined);
+    const item = cases.find((entry) => `https://api.20i.com${entry.path}` === requestURL);
+    assert.ok(item);
+    return Response.json(item.result);
+  };
+  const server = createServer(new APIClient("test-key"));
+  const client = new Client({ name: "test-client", version: "1.0.0" });
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+
+  try {
+    await server.connect(serverTransport);
+    await client.connect(clientTransport);
+    const { tools } = await client.listTools();
+    for (const item of cases) {
+      requestURL = "";
+      assert.equal(tools.find((tool) => tool.name === item.name)?.annotations?.readOnlyHint, true);
+      const result = await client.callTool({ name: item.name, arguments: { packageId: "123" } });
+      assert.notEqual(result.isError, true, item.name);
+      assert.equal(requestURL, `https://api.20i.com${item.path}`);
+      assert.deepEqual(result.content, [{ type: "text", text: JSON.stringify(item.result) }]);
+    }
+
+    requestURL = "";
+    const invalid = await client.callTool({ name: "get_site_redirects", arguments: { packageId: "../escape" } });
+    assert.equal(invalid.isError, true);
+    assert.equal(requestURL, "");
+  } finally {
+    await client.close();
+    await server.close();
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("Website Turbo tools list and retrieve services", async () => {
+  const cases = [
+    { name: "list_website_turbo_services", args: {}, path: "/website_turbo", result: [{ id: "123", packageId: null }] },
+    { name: "get_website_turbo_service", args: { websiteTurboId: "123" }, path: "/website_turbo/123", result: { id: "123", packageId: null } },
+  ];
+  const originalFetch = globalThis.fetch;
+  let requestURL = "";
+  globalThis.fetch = async (input, init) => {
+    requestURL = String(input);
+    assert.equal(init?.method, undefined);
+    const item = cases.find((entry) => `https://api.20i.com${entry.path}` === requestURL);
+    assert.ok(item);
+    return Response.json(item.result);
+  };
+  const server = createServer(new APIClient("test-key"));
+  const client = new Client({ name: "test-client", version: "1.0.0" });
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+
+  try {
+    await server.connect(serverTransport);
+    await client.connect(clientTransport);
+    const { tools } = await client.listTools();
+    for (const item of cases) {
+      requestURL = "";
+      assert.equal(tools.find((tool) => tool.name === item.name)?.annotations?.readOnlyHint, true);
+      const result = await client.callTool({ name: item.name, arguments: item.args });
+      assert.notEqual(result.isError, true, item.name);
+      assert.equal(requestURL, `https://api.20i.com${item.path}`);
+      assert.deepEqual(result.content, [{ type: "text", text: JSON.stringify(item.result) }]);
+    }
+
+    requestURL = "";
+    const invalid = await client.callTool({ name: "get_website_turbo_service", arguments: { websiteTurboId: "../escape" } });
+    assert.equal(invalid.isError, true);
+    assert.equal(requestURL, "");
+  } finally {
+    await client.close();
+    await server.close();
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("application tools use read-only routes", async () => {
+  const cases = [
+    { name: "list_installed_applications", path: "/package/123/web/installedApplications", result: null },
+    { name: "get_installed_software", path: "/package/123/web/installedSoftware", result: null },
+    { name: "list_easy_builder_themes", path: "/package/123/web/easyBuilderTheme", result: [] },
+    { name: "list_easy_builder_instances", path: "/package/123/web/easyBuilderInstance", result: [] },
+    { name: "list_one_click_applications", path: "/package/123/web/oneclick", result: { wordpress: { knownInformation: true } } },
+    { name: "get_pending_one_click_install", path: "/package/123/web/pendingInstall", result: null },
+  ];
+  const originalFetch = globalThis.fetch;
+  let requestURL = "";
+  globalThis.fetch = async (input, init) => {
+    requestURL = String(input);
+    assert.equal(init?.method, undefined);
+    const item = cases.find((entry) => `https://api.20i.com${entry.path}` === requestURL);
+    assert.ok(item);
+    return Response.json(item.result);
+  };
+  const server = createServer(new APIClient("test-key"));
+  const client = new Client({ name: "test-client", version: "1.0.0" });
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+
+  try {
+    await server.connect(serverTransport);
+    await client.connect(clientTransport);
+    const { tools } = await client.listTools();
+    for (const item of cases) {
+      requestURL = "";
+      assert.equal(tools.find((tool) => tool.name === item.name)?.annotations?.readOnlyHint, true);
+      const result = await client.callTool({ name: item.name, arguments: { packageId: "123" } });
+      assert.notEqual(result.isError, true, item.name);
+      assert.equal(requestURL, `https://api.20i.com${item.path}`);
+      assert.deepEqual(result.content, [{ type: "text", text: JSON.stringify(item.result) }]);
+    }
+
+    requestURL = "";
+    const invalid = await client.callTool({ name: "get_pending_one_click_install", arguments: { packageId: "../escape" } });
+    assert.equal(invalid.isError, true);
+    assert.equal(requestURL, "");
+  } finally {
+    await client.close();
+    await server.close();
+    globalThis.fetch = originalFetch;
+  }
+});
