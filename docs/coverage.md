@@ -140,24 +140,24 @@ Each checkbox represents an operation in the 20i documentation. Check an item on
 
 ## DNS & Nameservers
 
-- [ ] Check Maximum Number of Nameservers for a Domain
+- [x] Check Maximum Number of Nameservers for a Domain
 - [x] Update Nameservers for a Domain Name
 - [x] Retrieve Nameservers for a Domain
-- [ ] Add Google Apps DNS
-- [ ] Retrieve Google Apps DNS
-- [ ] Add Google Apps Mail DNS
-- [ ] Retrieve Google Apps Mail DNS
-- [ ] Add Office 365 DNS
-- [ ] Retrieve Office 365 DNS
-- [ ] Retrieve Default DNS for a Package
-- [ ] Retrieve Default DNS for a Domain
-- [ ] Retrieve DNS for a Domain Name
-- [ ] Update DNS for a Domain Name
-- [ ] Retrieve DNSSEC Status
-- [ ] Set DNSSEC Status
-- [ ] List Virtual Nameserver Services
-- [ ] Retrieve Virtual Nameserver Details
-- [ ] Set the Virtual Nameserver Domain
+- [x] Add Google Apps DNS
+- [x] Retrieve Google Apps DNS
+- [x] Add Google Apps Mail DNS
+- [x] Retrieve Google Apps Mail DNS
+- [x] Add Office 365 DNS
+- [x] Retrieve Office 365 DNS
+- [x] Retrieve Default DNS for a Package
+- [x] Retrieve Default DNS for a Domain
+- [x] Retrieve DNS for a Domain Name
+- [x] Update DNS for a Domain Name
+- [x] Retrieve DNSSEC Status
+- [ ] Set DNSSEC Status — excluded from registration until 20i clarifies how the desired state is selected.
+- [x] List Virtual Nameserver Services
+- [x] Retrieve Virtual Nameserver Details
+- [x] Set the Virtual Nameserver Domain
 
 ## Email & Mailboxes
 

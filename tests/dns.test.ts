@@ -29,19 +29,20 @@ test("DNS nameserver tools use documented routes, bodies, and write gating", asy
     assert.equal(tools.find((tool) => tool.name === "get_domain_nameservers")?.annotations?.readOnlyHint, true);
     assert.equal(tools.find((tool) => tool.name === "update_domain_nameservers")?.annotations?.readOnlyHint, false);
 
-    await client.callTool({ name: "get_domain_nameservers", arguments: { domainID: "example.org" } });
-    assert.equal(requests[0]?.url, "https://api.20i.com/domain/example.org/nameservers");
+    await client.callTool({ name: "get_domain_nameservers", arguments: { packageID: "pkg", domainID: "example.org" } });
+    assert.equal(requests[0]?.url, "https://api.20i.com/package/pkg/domain/example.org/nameservers");
     assert.equal(requests[0]?.init?.method, undefined);
 
     await client.callTool({
       name: "update_domain_nameservers",
       arguments: {
+        packageID: "pkg",
         domainID: "example.org",
         nameservers: ["ns1.new.example", "ns2.new.example"],
         oldNameservers: ["ns1.example.org", "ns2.example.org"],
       },
     });
-    assert.equal(requests[1]?.url, "https://api.20i.com/domain/example.org/nameservers");
+    assert.equal(requests[1]?.url, "https://api.20i.com/package/pkg/domain/example.org/nameservers");
     assert.equal(requests[1]?.init?.method, "POST");
     assert.equal(requests[1]?.init?.body, JSON.stringify({
       ns: ["ns1.new.example", "ns2.new.example"],
@@ -49,10 +50,20 @@ test("DNS nameserver tools use documented routes, bodies, and write gating", asy
     }));
     assert.equal(requests[1]?.init?.redirect, "error");
 
+    for (const [nameservers, oldNameservers] of [[["ns.new"], []], [[], ["ns.old"]]]) {
+      const result = await client.callTool({
+        name: "update_domain_nameservers",
+        arguments: { packageID: "pkg", domainID: "example.org", nameservers, oldNameservers },
+      });
+      assert.notEqual(result.isError, true);
+      assert.equal(requests.at(-1)?.init?.body, JSON.stringify({ ns: nameservers, "old-ns": oldNameservers }));
+    }
+
     for (const args of [
-      { domainID: "../escape", nameservers: ["ns.example"], oldNameservers: [] },
-      { domainID: "example.org", nameservers: [], oldNameservers: [] },
-      { domainID: "example.org", nameservers: ["ns.example"] },
+      { packageID: "pkg", domainID: "../escape", nameservers: ["ns.example"], oldNameservers: [] },
+      { packageID: "pkg", domainID: "example.org", nameservers: [], oldNameservers: [] },
+      { packageID: "pkg", domainID: "example.org", nameservers: ["ns.example"] },
+      { packageID: "pkg", domainID: "example.org", nameservers: ["NS.example."], oldNameservers: ["ns.EXAMPLE"] },
     ]) {
       const before = requests.length;
       const result = await client.callTool({ name: "update_domain_nameservers", arguments: args });
