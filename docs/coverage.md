@@ -225,17 +225,17 @@ Each checkbox represents an operation in the 20i documentation. Check an item on
 - [ ] Purge CDN Cache for Multiple Packages
 - [x] Add a CDN Feature
 - [x] Add Multiple CDN Features
-- [ ] Retrieve CDN Cache Report
+- [x] Retrieve CDN Cache Report
 - [ ] Delete a CDN Security Header
 - [ ] Delete All CDN Security Headers
-- [ ] List CDN Feature Groups
-- [ ] CDN Get Features
-- [ ] Retrieve CDN Security Headers
+- [x] List CDN Feature Groups
+- [x] CDN Get Features
+- [x] Retrieve CDN Security Headers
 - [ ] Enable, Disable or Purge the CDN
 - [ ] Purge CDN Cache
-- [ ] Retrieve CDN Statistics
-- [ ] Retrieve CDN Cache Hit Statistics
-- [ ] Retrieve CDN Traffic Distribution Statistics
+- [x] Retrieve CDN Statistics
+- [x] Retrieve CDN Cache Hit Statistics
+- [x] Retrieve CDN Traffic Distribution Statistics
 - [ ] Update CDN Security Headers
 
 ## Security & Access

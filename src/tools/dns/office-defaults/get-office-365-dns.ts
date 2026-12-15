@@ -8,7 +8,7 @@ export class GetOffice365DNS extends Tool {
     description: "Retrieve the DNS records required for Microsoft 365 mail, including MX, SPF, Autodiscover, Lync/Teams SRV, and mobile-device-management CNAME records.",
     inputSchema: {
       packageID: idSchema.describe("Package ID or a domain name on the package"),
-      domainID: idSchema.describe("Domain ID or domain name"),
+      domainID: idSchema.describe("DNS zone domain name on the package"),
     },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
   };
@@ -16,6 +16,6 @@ export class GetOffice365DNS extends Tool {
   protected async execute(args: Record<string, unknown>) {
     const packageID = pathID(args.packageID);
     const domainID = pathID(args.domainID);
-    return jsonResult(await this.api.get(`/package/${packageID}/domain/${domainID}/dns/office365Mail`));
+    return jsonResult(await this.api.get(`/package/${packageID}/dns/${domainID}/office365Mail`));
   }
 }

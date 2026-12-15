@@ -10,7 +10,7 @@ export class AddOffice365DNS extends Tool {
     description: "Add Microsoft 365 DNS records. By default the API rejects the whole request if conflicting records exist. Setting conflictPolicy to replace overwrites conflicts; ignore skips them. This changes the domain's DNS records and can affect mail delivery.",
     inputSchema: {
       packageID: idSchema.describe("Package ID or a domain name on the package"),
-      domainID: idSchema.describe("Domain ID or domain name"),
+      domainID: idSchema.describe("DNS zone domain name on the package"),
       conflictPolicy: conflictPolicySchema.describe("Optional conflict handling policy: reject (default), replace, or ignore"),
     },
     annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
@@ -21,6 +21,6 @@ export class AddOffice365DNS extends Tool {
     const domainID = pathID(args.domainID);
     const conflictPolicy = conflictPolicySchema.parse(args.conflictPolicy);
     const body = conflictPolicy === undefined ? {} : { conflictPolicy };
-    return jsonResult(await this.api.post(`/package/${packageID}/domain/${domainID}/dns/office365Mail`, body));
+    return jsonResult(await this.api.post(`/package/${packageID}/dns/${domainID}/office365Mail`, body));
   }
 }

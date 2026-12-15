@@ -133,6 +133,13 @@ export { SetStackCPPasswordResetEmailTemplate } from "./stackcp/set-stackcp-pass
 export { GetMailboxTimelineStorageItem } from "./timeline/get-mailbox-timeline-storage-item.js";
 export { GetWebTimelineStorageItem } from "./timeline/get-web-timeline-storage-item.js";
 export { GetTimelineStorageSiteItem } from "./timeline/get-timeline-storage-site-item.js";
+export { ListCDNFeatureGroups } from "./cdn/features/list-cdn-feature-groups.js";
+export { ListAvailableCDNFeatures } from "./cdn/features/list-available-cdn-features.js";
+export { GetCDNSecurityHeaders } from "./cdn/get-cdn-security-headers.js";
+export { GetCDNCacheReport } from "./cdn/reports/get-cdn-cache-report.js";
+export { GetCDNStatistics } from "./cdn/reports/get-cdn-statistics.js";
+export { GetCDNCacheHitStatistics } from "./cdn/reports/get-cdn-cache-hit-statistics.js";
+export { GetCDNTrafficDistribution } from "./cdn/reports/get-cdn-traffic-distribution.js";
 export { GetYourTimelineStorageService } from "./timeline/get-your-timeline-storage-service.js";
 export { ListAllTimelineStorageItemsForPackage } from "./timeline/list-all-timeline-storage-items-for-package.js";
 export { ListDatabaseSnapshotJobs } from "./timeline/list-database-snapshot-jobs.js";

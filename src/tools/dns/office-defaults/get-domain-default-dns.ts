@@ -8,7 +8,7 @@ export class GetDomainDefaultDNS extends Tool {
     description: "Retrieve the recommended baseline DNS records for a domain derived from its attached web and mail services.",
     inputSchema: {
       packageID: idSchema.describe("Package ID or a domain name on the package"),
-      domainID: idSchema.describe("Domain ID or domain name"),
+      domainID: idSchema.describe("Domain name on the package"),
     },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
   };
@@ -16,6 +16,6 @@ export class GetDomainDefaultDNS extends Tool {
   protected async execute(args: Record<string, unknown>) {
     const packageID = pathID(args.packageID);
     const domainID = pathID(args.domainID);
-    return jsonResult(await this.api.get(`/package/${packageID}/domain/${domainID}/defaultDns`));
+    return jsonResult(await this.api.get(`/package/${packageID}/defaultDns/${domainID}`));
   }
 }

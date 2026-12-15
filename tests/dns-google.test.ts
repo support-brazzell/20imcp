@@ -23,13 +23,13 @@ test("Google DNS operations forward documented requests and responses", async ()
       const args = { packageID: "pkg", domainID: "example.org" };
       const result = await client.callTool({ name: `get_google_apps${suffix}_dns`, arguments: args });
       assert.deepEqual(result.content, [{ type: "text", text: JSON.stringify({ MX: [{ host: "@", pri: 1, target: "mail.example" }] }) }]);
-      assert.equal(requests.at(-1)?.url, `https://api.20i.com/package/pkg/domain/example.org/dns/${endpoint}`);
+      assert.equal(requests.at(-1)?.url, `https://api.20i.com/package/pkg/dns/example.org/${endpoint}`);
       assert.equal(requests.at(-1)?.init?.method, undefined);
 
       for (const policy of [undefined, null, "reject", "replace", "ignore"] as const) {
         const write = await client.callTool({ name: `add_google_apps${suffix}_dns`, arguments: { ...args, ...(policy === undefined ? {} : { conflictPolicy: policy }) } });
         assert.deepEqual(write.content, [{ type: "text", text: "null" }]);
-        assert.equal(requests.at(-1)?.url, `https://api.20i.com/package/pkg/domain/example.org/dns/${endpoint}`);
+        assert.equal(requests.at(-1)?.url, `https://api.20i.com/package/pkg/dns/example.org/${endpoint}`);
         assert.equal(requests.at(-1)?.init?.method, "POST");
         assert.equal(requests.at(-1)?.init?.body, JSON.stringify(policy === undefined ? {} : { conflictPolicy: policy }));
       }

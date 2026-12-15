@@ -41,7 +41,7 @@ test("DNS office/default tools use documented routes and enforce read/write regi
       arguments: { packageID: "pkg-1", domainID: "domain.example", conflictPolicy: "replace" },
     });
     assert.deepEqual(writeResult.content, [{ type: "text", text: '{"ok":true}' }]);
-    assert.equal(requests[0]?.url, "https://api.20i.com/package/pkg-1/domain/domain.example/dns/office365Mail");
+    assert.equal(requests[0]?.url, "https://api.20i.com/package/pkg-1/dns/domain.example/office365Mail");
     assert.equal(requests[0]?.init?.method, "POST");
     assert.equal(requests[0]?.init?.body, JSON.stringify({ conflictPolicy: "replace" }));
 
@@ -50,7 +50,7 @@ test("DNS office/default tools use documented routes and enforce read/write regi
 
     const officeResult = await client.callTool({ name: "get_office_365_dns", arguments: { packageID: "pkg-1", domainID: "domain.example" } });
     assert.deepEqual(officeResult.content, [{ type: "text", text: '{"ok":true}' }]);
-    assert.equal(requests[2]?.url, "https://api.20i.com/package/pkg-1/domain/domain.example/dns/office365Mail");
+    assert.equal(requests[2]?.url, "https://api.20i.com/package/pkg-1/dns/domain.example/office365Mail");
     assert.equal(requests[2]?.init?.method, undefined);
 
     const packageResult = await client.callTool({ name: "get_package_default_dns", arguments: { packageID: "pkg-1" } });
@@ -60,7 +60,7 @@ test("DNS office/default tools use documented routes and enforce read/write regi
 
     const domainResult = await client.callTool({ name: "get_domain_default_dns", arguments: { packageID: "pkg-1", domainID: "domain.example" } });
     assert.deepEqual(domainResult.content, [{ type: "text", text: '{"ok":true}' }]);
-    assert.equal(requests[4]?.url, "https://api.20i.com/package/pkg-1/domain/domain.example/defaultDns");
+    assert.equal(requests[4]?.url, "https://api.20i.com/package/pkg-1/defaultDns/domain.example");
     assert.equal(requests[4]?.init?.method, undefined);
 
     for (const [name, args] of [

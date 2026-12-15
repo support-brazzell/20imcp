@@ -20,7 +20,7 @@ export class UpdateDomainDNS extends Tool {
     description: "Add, replace, or delete DNS records. Replacements and deletions can disrupt websites and email; conflictPolicy=replace may delete conflicting records, and insertPolicy=replace may delete existing records of the same type and name. The platform may rewrite additions as updates.",
     inputSchema: {
       packageID: idSchema.describe("Package ID or a domain on the package"),
-      domainID: idSchema.describe("Domain ID or name"),
+      domainID: idSchema.describe("DNS zone domain name on the package"),
       deleteRecordIDs: z.array(idSchema).describe("Existing DNS record IDs to delete"),
       newRecords: recordsSchema.describe("New DNS records by type; use @ for the domain root"),
       conflictPolicy: conflictPolicySchema.describe("How to handle conflicting record types"),
@@ -52,6 +52,6 @@ export class UpdateDomainDNS extends Tool {
       ...(insertPolicy === undefined ? {} : { insertPolicy }),
     };
 
-    return jsonResult(await this.api.post(`/package/${packageID}/domain/${domainID}/dns`, body));
+    return jsonResult(await this.api.post(`/package/${packageID}/dns/${domainID}`, body));
   }
 }

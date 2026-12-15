@@ -47,7 +47,7 @@ test("DNS records and DNSSEC use documented routes and methods", async () => {
     assert.deepEqual(dnssecResult.content, expected);
 
     assert.deepEqual(requests.map(({ url, init }) => [url, init?.method]), [
-      ["https://api.20i.com/package/pkg-1/domain/example.org/dns", undefined],
+      ["https://api.20i.com/package/pkg-1/dns/example.org", undefined],
       ["https://api.20i.com/package/pkg-1/domain/example.org/dnssec", undefined],
     ]);
 
@@ -113,7 +113,7 @@ test("DNS record updates are write-gated and preserve documented record fields",
     const result = await client.callTool({ name: "update_domain_dns", arguments: args });
     assert.notEqual(result.isError, true);
     assert.deepEqual(result.content, [{ type: "text", text: "[]" }]);
-    assert.equal(requests[0]?.url, "https://api.20i.com/package/pkg%201/domain/example.org/dns");
+    assert.equal(requests[0]?.url, "https://api.20i.com/package/pkg%201/dns/example.org");
     assert.equal(requests[0]?.init?.method, "POST");
     assert.deepEqual(JSON.parse(String(requests[0]?.init?.body)), {
       delete: ["old-1"],

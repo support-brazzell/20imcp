@@ -10,7 +10,7 @@ export class AddGoogleAppsDNS extends Tool {
     description: "Add Google Workspace DNS records. Conflicts are rejected by default; replace overwrites conflicts and ignore skips them. This may affect mail delivery.",
     inputSchema: {
       packageID: idSchema.describe("Package ID or a domain name on the package"),
-      domainID: idSchema.describe("Domain ID or domain name"),
+      domainID: idSchema.describe("DNS zone domain name on the package"),
       conflictPolicy: conflictPolicySchema.describe("Optional conflict handling policy: reject, replace, or ignore"),
     },
     annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
@@ -18,6 +18,6 @@ export class AddGoogleAppsDNS extends Tool {
 
   protected async execute(args: Record<string, unknown>) {
     const policy = conflictPolicySchema.parse(args.conflictPolicy);
-    return jsonResult(await this.api.post(`/package/${pathID(args.packageID)}/domain/${pathID(args.domainID)}/dns/googleApps`, policy === undefined ? {} : { conflictPolicy: policy }));
+    return jsonResult(await this.api.post(`/package/${pathID(args.packageID)}/dns/${pathID(args.domainID)}/googleApps`, policy === undefined ? {} : { conflictPolicy: policy }));
   }
 }
