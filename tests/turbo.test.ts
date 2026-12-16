@@ -8,9 +8,10 @@ import { registerTools } from "../src/server.js";
 import { AssignPackageToWebsiteTurbo } from "../src/tools/website-turbo/assign-package.js";
 import { GetWebsiteTurboService } from "../src/tools/website-turbo/get-website-turbo-service.js";
 import { ListWebsiteTurboServices } from "../src/tools/website-turbo/list-website-turbo-services.js";
+import { UnassignPackageFromWebsiteTurbo } from "../src/tools/website-turbo/unassign-package.js";
 
 async function withClient(
-  tools: Array<typeof AssignPackageToWebsiteTurbo | typeof GetWebsiteTurboService | typeof ListWebsiteTurboServices>,
+  tools: Array<typeof AssignPackageToWebsiteTurbo | typeof GetWebsiteTurboService | typeof ListWebsiteTurboServices | typeof UnassignPackageFromWebsiteTurbo>,
   readOnly: boolean,
   run: (client: Client) => Promise<void>,
 ) {
@@ -72,7 +73,7 @@ test("Website Turbo assignment uses the documented POST path and body", async ()
 
 test("Website Turbo assignment is gated in read-only mode while reads remain", async () => {
   await withClient(
-    [AssignPackageToWebsiteTurbo, GetWebsiteTurboService, ListWebsiteTurboServices],
+    [AssignPackageToWebsiteTurbo, UnassignPackageFromWebsiteTurbo, GetWebsiteTurboService, ListWebsiteTurboServices],
     true,
     async (client) => {
       const { tools } = await client.listTools();
@@ -83,4 +84,30 @@ test("Website Turbo assignment is gated in read-only mode while reads remain", a
       assert.equal(AssignPackageToWebsiteTurbo.readOnly, false);
     },
   );
+});
+
+test("Website Turbo unassignment uses the documented POST route", async () => {
+  const originalFetch = globalThis.fetch;
+  const requests: Array<{ url: string; init?: RequestInit }> = [];
+  globalThis.fetch = async (input, init) => {
+    requests.push({ url: String(input), init });
+    return Response.json(true);
+  };
+
+  try {
+    await withClient([UnassignPackageFromWebsiteTurbo], false, async (client) => {
+      const tool = (await client.listTools()).tools[0];
+      assert.equal(tool?.annotations?.destructiveHint, true);
+      const result = await client.callTool({ name: "unassign_package_from_website_turbo", arguments: { websiteTurboID: "turbo 1" } });
+      assert.notEqual(result.isError, true);
+      assert.equal(requests[0]?.url, "https://api.20i.com/website_turbo/turbo%201/unAssignPackage");
+      assert.equal(requests[0]?.init?.method, "POST");
+      assert.equal(requests[0]?.init?.body, "{}");
+      const invalid = await client.callTool({ name: "unassign_package_from_website_turbo", arguments: { websiteTurboID: "../bad" } });
+      assert.equal(invalid.isError, true);
+      assert.equal(requests.length, 1);
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });

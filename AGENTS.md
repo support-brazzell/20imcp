@@ -8,6 +8,10 @@ Write abbreviations entirely in uppercase or entirely in lowercase, never mixed 
 
 Group two or more tools for the same logical area in a subfolder.
 
+## 20i API documentation
+
+The rendered docs collapse nested request schemas to "Properties: 1". To read the full schema, click the operation's "Copy as Markdown" button and paste it into an editable page (for example a local WAMP page with a contenteditable div, pasted with Control+V) before taking it back through a browser snapshot.
+
 ## Versioning
 
 Follow [Semantic Versioning 2.0.0](https://semver.org/): use major versions for incompatible public API changes, minor versions for backward-compatible functionality, and patch versions for backward-compatible fixes.
