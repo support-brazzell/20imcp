@@ -1,7 +1,7 @@
 import type { McpServer, ToolCallback } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ZodRawShapeCompat } from "@modelcontextprotocol/sdk/server/zod-compat.js";
 import type { ToolAnnotations } from "@modelcontextprotocol/sdk/types.js";
-import type { APIClient } from "./api.js";
+import { RateLimitError, type APIClient } from "./api.js";
 
 export abstract class Tool {
   static readonly readOnly: boolean = false;
@@ -19,6 +19,19 @@ export abstract class Tool {
 
   static register<T extends Tool>(this: new (api: APIClient) => T, server: McpServer, api: APIClient): void {
     const tool = new this(api);
-    server.registerTool(tool.name, tool.config, tool.execute.bind(tool));
+    server.registerTool(tool.name, tool.config, async (...args) => {
+      try {
+        return await tool.execute(...args);
+      } catch (error) {
+        if (error instanceof RateLimitError) {
+          return {
+            isError: true,
+            content: [{ type: "text" as const, text: error.message }],
+            structuredContent: { ...error.details },
+          };
+        }
+        throw error;
+      }
+    });
   }
 }

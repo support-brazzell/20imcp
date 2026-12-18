@@ -18,7 +18,7 @@ export function registerTools(server: McpServer, api: APIClient, readOnly: boole
 export function createServer(api: APIClient, readOnly = true) {
   const server = new McpServer({
     name: "20i-mcp",
-    version: "0.1.0",
+    version: "0.1.1",
   });
 
   registerTools(server, api, readOnly, Object.values(tools));
